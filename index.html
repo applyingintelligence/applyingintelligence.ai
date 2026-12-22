@@ -1,842 +1,372 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Applying Intelligence</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Applying Intelligence works across artificial intelligence, data, business strategy and human capability. Make Intelligence Matter.">
+<link rel="canonical" href="https://applyingintelligence.ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://applyingintelligence.ai/">
+<meta property="og:title" content="Applying Intelligence | Make Intelligence Matter">
+<meta property="og:description" content="Strategic thinking at the intersection of data, AI and business. Make Intelligence Matter.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Applying Intelligence | Make Intelligence Matter">
+<meta name="twitter:description" content="Strategic thinking at the intersection of data, AI and business. Make Intelligence Matter.">
+<title>Applying Intelligence | Make Intelligence Matter</title>
+<link rel="icon" href="data:image/webp;base64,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" type="image/webp">
 <style>
-/* =========================
-   RESET & BASE
-========================== */
-* { margin:0; padding:0; box-sizing:border-box; }
+:root{--ink:#14212b;--body:#43515d;--muted:#65727c;--green:#174c43;--green2:#103a33;--cyan:#00a6cc;--blue:#315fe8;--violet:#7655c7;--amber:#e89a18;--white:#fff;--canvas:#fff;--pale:#f4f7f8;--pale2:#edf3f4;--line:#dbe3e7;--max:1200px;--g:clamp(20px,5vw,68px);--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}img{max-width:100%;display:block;height:auto}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 2*var(--g)));margin:auto}
+h1,h2,h3,p{margin-top:0}h1,h2,h3{letter-spacing:-.045em}h1{font-size:clamp(42px,6.2vw,76px);line-height:1.04;font-weight:700;max-width:880px;margin:20px 0 22px}h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;font-weight:680;margin:15px 0 18px}h3{font-size:23px;line-height:1.2;font-weight:680;margin:0 0 12px}p{font-size:15px;line-height:1.75;color:var(--body);margin:0 0 15px}.lead{font-size:clamp(17px,1.55vw,20px);line-height:1.65;max-width:740px;color:#34434f}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green);display:inline-flex;align-items:center;gap:10px}.eyebrow:before{content:"";height:2px;width:23px;background:var(--cyan)}
+.section{padding:clamp(68px,8vw,108px) 0}.section-intro{max-width:760px;margin-bottom:40px}.section-intro p{max-width:690px}
+.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:25px;min-height:52px;padding:0 19px;background:var(--green);border:1px solid var(--green);border-radius:2px;color:#fff;font-size:13px;font-weight:750;transition:background .18s ease,border-color .18s ease}.cta:hover{background:var(--green2);border-color:var(--green2)}.cta .arrow{font-size:22px;line-height:1;font-weight:500}.cta-outline{background:#fff;color:var(--ink);border-color:#9eabb4}.cta-outline:hover{background:#f4f7f8;color:var(--green);border-color:var(--green)}
+.text-link{display:inline-flex;align-items:center;gap:10px;color:var(--green);font-size:13px;font-weight:750;margin-top:auto}.text-link span{font-size:18px}
+/* Header */
+.header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;min-width:220px}.brand img{width:42px;height:42px;border-radius:50%;background:#000;object-fit:contain}.brand strong{font-size:13px;letter-spacing:-.03em}.brand small{display:block;font-size:8px;letter-spacing:.18em;color:#52606b;margin-top:4px;font-weight:750}.navlinks{display:flex;align-items:center;gap:clamp(13px,2vw,25px)}.navlinks a{font-size:12px;font-weight:650;color:#34434f;padding:9px 11px;border-radius:4px;transition:color .18s ease,background-color .18s ease}.navlinks a:hover,.navlinks a:focus-visible{color:#fff;background:#176b58}.navlinks a:focus-visible{outline:2px solid #176b58;outline-offset:3px}.menu{display:none;width:42px;height:42px;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:2px}
+.banner{background:#050505;padding:12px var(--g);display:flex;justify-content:center}.banner img{width:min(937px,100%);height:auto}
+/* Hero */
+.hero{padding:clamp(64px,8vw,105px) 0 45px;background:#fff;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-220px;top:-280px;width:650px;height:650px;border:1px solid #d9e9ee;border-radius:50%;box-shadow:0 0 0 70px #f8fbfc,0 0 0 140px #fcfdfd;pointer-events:none}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:end}.hero h1 .highlight{color:var(--green)}.hero-aside{max-width:390px;border-left:3px solid var(--cyan);padding:6px 0 6px 23px}.hero-aside p{font-size:14px}.hero-aside strong{color:var(--ink)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero-meta{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:16px;margin-top:65px;color:#56636e;font-size:10px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+/* Point of view */
+.point{background:var(--pale)}.point-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:65px}.point h2 em{font-family:var(--serif);font-weight:400;color:var(--green)}.statement{font:400 clamp(22px,2.7vw,31px)/1.35 var(--serif);color:var(--green);border-top:1px solid #cbd8de;padding-top:20px;margin-top:26px}
+/* Method */
+.method{background:#fff}.method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:34px;position:relative}.step{position:relative;background:#f7faf9;border:1px solid #dbe6e2;border-top:3px solid var(--green);padding:20px 19px 19px;min-height:176px;border-radius:3px}.step b{display:block;font-size:10px;letter-spacing:.13em;color:var(--green);margin-bottom:17px}.step h3{font-size:17px;line-height:1.25;margin:0 0 10px}.step p{font-size:12px;line-height:1.6;margin:0;color:#4f5c64}.step:nth-child(1),.step:nth-child(2),.step:nth-child(3),.step:nth-child(4){grid-row:1}.step:nth-child(5){grid-column:4;grid-row:2}.step:nth-child(6){grid-column:3;grid-row:2}.step:nth-child(7){grid-column:2;grid-row:2}.step:nth-child(-n+3)::after{content:'→';position:absolute;right:-14px;top:42%;z-index:2;color:var(--green);font-size:20px;font-weight:700}.step:nth-child(4)::after{content:'↓';position:absolute;right:18px;bottom:-27px;z-index:2;color:var(--green);font-size:20px;font-weight:700}.step:nth-child(5)::after,.step:nth-child(6)::after{content:'←';position:absolute;left:-14px;top:42%;z-index:2;color:var(--green);font-size:20px;font-weight:700}.method-loop{grid-column:1;grid-row:2;display:flex;align-items:center;justify-content:center;min-height:176px;border:1px dashed #a8c1b7;background:#f4f8f6;padding:18px;text-align:center;color:#245b49;border-radius:3px}.method-loop strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.method-loop span{display:block;font-size:12px;line-height:1.5;margin-top:8px;color:#53655e}.method-note{display:flex;justify-content:space-between;gap:20px;color:#5e6a74;font-size:11px;margin-top:15px}
+/* Services */
+.services{background:var(--pale)}.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{background:#fff;border:1px solid #dce4e8;padding:29px 27px;min-height:290px;display:flex;flex-direction:column}.service .number{font-size:10px;font-weight:850;letter-spacing:.15em;color:var(--green);margin-bottom:28px}.service p{font-size:14px}
+/* Audience */
+.audiences{background:#fff}.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.audience{border:1px solid #dce4e8;padding:28px 29px;min-height:235px;display:flex;flex-direction:column}.audience .tag{font-size:10px;letter-spacing:.14em;font-weight:850;text-transform:uppercase;color:var(--green);margin-bottom:20px}.audience p{font-size:14px}
+/* Interactive section */
+.value{background:#eef5f7}.value-grid{display:block}.value-intro{max-width:790px}.value-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px;align-items:stretch}.value-stage{position:relative;background:#fff;border:1px solid #d6e1e5;border-top:3px solid var(--green);padding:22px 19px 20px;min-height:190px}.value-stage:not(:last-child)::after{content:'→';position:absolute;right:-15px;top:38%;z-index:2;color:var(--green);font-size:20px;font-weight:700}.value-stage .value-number{font-size:10px;letter-spacing:.14em;font-weight:850;color:var(--green);margin-bottom:22px}.value-stage h3{font:400 22px/1.16 var(--serif);margin:0 0 12px}.value-stage p{font-size:13px;line-height:1.6;margin:0;color:#4f5c64}.value-test{margin-top:18px;padding-top:12px;border-top:1px solid #e2e9ec;font-size:11px;line-height:1.5;color:#245b49;font-weight:700}.value-conclusion{margin-top:20px;background:#173b40;color:#fff;padding:23px 26px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}.value-conclusion strong{font:400 clamp(20px,2.2vw,27px)/1.3 var(--serif)}.value-conclusion span{font-size:11px;line-height:1.5;color:#d8e6e2;max-width:230px}.value-footnote{font-size:11px;color:#596675;margin-top:13px}
+/* Thinking */
+.thinking{background:#fff}.thoughts{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.thought{border:1px solid #dce4e8;padding:25px;min-height:265px;display:flex;flex-direction:column}.thought .tag{font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}.thought h3{font:400 26px/1.18 var(--serif);margin:30px 0 13px}.thought p{font-size:13px}.note{font-size:11px;color:#596675;margin-top:16px}
+/* About */
+.about{background:var(--pale)}.about-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:55px;align-items:stretch}.about-visual{background:#e4eff1;border-left:4px solid var(--green);padding:30px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px}.about-visual strong{font:400 clamp(29px,3.4vw,43px)/1.17 var(--serif);color:#173b40}.about-copy p{max-width:700px}
+/* Contact/footer */
+.contact{background:#eaf1ed}.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:end}.contact-copy p{max-width:600px}.contact-side{display:flex;flex-direction:column;align-items:flex-start;gap:13px}.contact-side small{font-size:11px;line-height:1.6;color:#53616b;max-width:330px}.footer{background:#fff;border-top:1px solid var(--line);padding:32px 0 20px}.footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;padding-bottom:30px}.footerlinks{display:flex;flex-wrap:wrap;gap:14px 20px}.footerlinks a{font-size:12px;color:#43515c;font-weight:600}.footer-bottom{border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;gap:20px;color:#5d6973;font-size:11px}
+:focus-visible{outline:3px solid #d58b0b;outline-offset:3px}
+@media(max-width:950px){.navlinks{gap:12px}.navlinks a{font-size:11px}.hero-grid,.point-grid,.value-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:32px}.hero-aside{max-width:620px}.method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(n){grid-column:auto;grid-row:auto}.method-loop{grid-column:auto;grid-row:auto}.step:nth-child(n)::after{display:none}.value-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.value-stage:nth-child(2)::after{display:none}.value-conclusion{grid-template-columns:1fr;gap:9px}}
+@media(max-width:820px){.nav>.cta{display:none}:root{--g:21px}.nav{min-height:67px}.brand{min-width:0}.brand img{width:36px;height:36px}.brand strong{font-size:11px}.brand small{font-size:7px}.menu{display:block}.navlinks{display:none;position:absolute;top:67px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px var(--g) 17px;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:13px 0;border-bottom:1px solid #edf0f2;font-size:13px}.nav>.cta{display:none}.banner{padding:9px 10px}.hero{padding:58px 0 40px}.hero:after{right:-450px;top:-220px}.hero h1{font-size:clamp(40px,11vw,58px)}.actions{flex-direction:column;align-items:stretch;max-width:340px}.actions .cta{width:100%}.hero-meta{margin-top:45px;flex-direction:column;line-height:1.5}.section{padding:68px 0}.method-grid{grid-template-columns:1fr;gap:10px}.step{padding:18px;min-height:0}.step:nth-child(n){grid-column:auto;grid-row:auto}.step:nth-child(n)::after{display:none}.method-loop{min-height:105px;grid-column:auto;grid-row:auto}.step b{margin-bottom:10px}.method-note{flex-direction:column}.cards3,.cards2,.thoughts{grid-template-columns:1fr}.service,.audience,.thought{min-height:0}.footer-top,.footer-bottom{flex-direction:column}.footer-top{padding-bottom:24px}.value-flow{grid-template-columns:1fr;gap:10px}.value-stage{min-height:0;padding:19px}.value-stage:not(:last-child)::after{content:'↓';right:18px;top:auto;bottom:-19px}.value-stage .value-number{margin-bottom:12px}.value-conclusion{padding:20px}}
+@media(max-width:360px){:root{--g:16px}.brand strong{font-size:10px}.brand img{width:33px;height:33px}.hero h1{font-size:38px}.cta{padding:0 14px;gap:16px}}
 
-body {
-  font-family: "Segoe UI", Inter, system-ui, sans-serif;
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(255,176,0,0.05), transparent 40%),
-    radial-gradient(900px 500px at 90% 10%, rgba(94,234,212,0.05), transparent 40%),
-    linear-gradient(180deg, #0F1115, #151924);
-  color: #F5F5F3;
-  line-height: 1.7;
-  overflow-x: hidden;
-}
+/* Founder / About update */
+.about-founder{display:grid;grid-template-columns:.82fr 1.18fr;gap:48px;align-items:center}
+.founder-identity{display:flex;align-items:center;gap:22px;min-width:0}
+.founder-photo{width:154px;height:190px;object-fit:cover;object-position:center top;border-radius:5px;display:block;flex:0 0 auto}
+.founder-name h2{font-size:clamp(23px,2.6vw,34px);line-height:1.12;margin:10px 0}
+.founder-role{font-weight:750;color:var(--ink);margin:0 0 5px}
+.founder-domain{font-size:13px;color:var(--muted);margin:0}
+.founder-metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:42px 0 46px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.founder-metrics>div{padding:22px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.founder-metrics>div:first-child{padding-left:0}
+.founder-metrics>div:last-child{border-right:0}
+.founder-metrics strong{font-size:clamp(25px,3vw,36px);line-height:1;color:var(--ink);font-weight:800}
+.founder-metrics span{font-size:12px;line-height:1.45;color:var(--muted)}
+.founder-engagement{border-top:1px solid var(--line);padding-top:26px}
+.founder-engagement-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:18px}
+.founder-engagement-grid article{padding:0 18px;border-left:1px solid var(--line)}
+.founder-engagement-grid article:first-child{padding-left:0;border-left:0}
+.founder-engagement-grid h3{font-size:15px;line-height:1.35;margin:0 0 8px}
+.founder-engagement-grid p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}
+@media(max-width:950px){.about-founder{grid-template-columns:1fr;gap:28px}.founder-engagement-grid{grid-template-columns:repeat(2,1fr);row-gap:22px}.founder-engagement-grid article:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:600px){.founder-identity{align-items:flex-start;gap:15px}.founder-photo{width:112px;height:145px}.founder-metrics{grid-template-columns:repeat(2,1fr);margin:30px 0}.founder-metrics>div:nth-child(2){border-right:0}.founder-metrics>div:nth-child(3){padding-left:0}.founder-engagement-grid{grid-template-columns:1fr}.founder-engagement-grid article{padding:0;border-left:0}}
 
-/* =========================
-   TOKENS
-========================== */
-:root {
-  --accent: #FF9800;
-  --accent-soft: rgba(255,152,0,0.14);
-  --teal-soft: rgba(94,234,212,0.14);
-  --slate-soft: rgba(148,163,184,0.14);
-  --card: rgba(30,35,48,0.9);
-  --border: rgba(255,255,255,0.08);
-  --muted: #A1A7B3;
-}
 
-/* =========================
-   NAVBAR
-========================== */
-.navbar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  background: rgba(12,14,18,0.94);
-  backdrop-filter: blur(10px);
-  z-index: 1000;
-  padding: 1rem 1.6rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-}
+/* Verified social destinations */
+.founder-social{margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.founder-social-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.founder-social-links a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;color:var(--ink);text-decoration:none;transition:border-color .18s ease,background-color .18s ease,transform .18s ease}
+.founder-social-links a:hover,.founder-social-links a:focus-visible{border-color:#176b58;background:#f0f7f4;transform:translateY(-1px)}
+.founder-social-links a:focus-visible{outline:2px solid #176b58;outline-offset:3px}
+.founder-social-links svg{width:22px;height:22px;flex:0 0 22px;color:#0a66c2}
+.founder-social-links a:last-child svg{color:#e62117}
+.founder-social-links span{font-size:12px;font-weight:750;line-height:1.25}
+.founder-social-links small{display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:3px}
+.founder-social-links b{font-size:13px;color:var(--muted);font-weight:500;margin-left:2px}
+@media(max-width:600px){.founder-social-links{display:grid;grid-template-columns:1fr}.founder-social-links a{width:100%}}
 
-.logo {
-  font-size: 1.45rem;
-  font-weight: 700;
-  cursor: pointer;
-}
 
-.nav-links {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-}
+/* Separate educational channel destination */
+.education-destination{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.education-destination>a{display:flex;align-items:center;gap:11px;margin-top:11px;padding:12px;border:1px solid var(--line);border-radius:5px;color:var(--ink);text-decoration:none;transition:border-color .18s ease,background-color .18s ease,transform .18s ease}
+.education-destination>a:hover,.education-destination>a:focus-visible{border-color:#176b58;background:#f0f7f4;transform:translateY(-1px)}
+.education-destination>a:focus-visible{outline:2px solid #176b58;outline-offset:3px}
+.education-destination svg{width:24px;height:24px;flex:0 0 24px;color:#e62117}
+.education-destination span{font-size:13px;font-weight:750;line-height:1.25}
+.education-destination small{display:block;margin-top:4px;font-size:10px;font-weight:500;color:var(--muted)}
+.education-destination b{margin-left:auto;color:var(--muted);font-weight:500}
 
-.nav-links a {
-  position: relative;
-  font-weight: 500;
-  padding: 0.35rem 0;
-  opacity: 0.85;
-  transition: opacity 0.2s ease;
-}
 
-.nav-links a:hover,
-.nav-links a.active {
-  opacity: 1;
-}
+/* Independent professional recognition */
+.recognition-section{margin:46px 0 42px;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.recognition-section h2{max-width:680px;margin:10px 0 22px;font-size:clamp(23px,2.6vw,32px);line-height:1.2}
+.recognition-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}
+.recognition-grid blockquote{margin:0;padding:18px;border:1px solid var(--line);border-radius:5px;background:#fff}
+.recognition-grid blockquote p{margin:0 0 18px;color:var(--ink);font-size:14px;line-height:1.55;font-weight:600}
+.recognition-grid blockquote footer{display:flex;flex-direction:column;gap:4px}
+.recognition-grid blockquote footer strong{font-size:12px;color:var(--ink)}
+.recognition-grid blockquote footer span{font-size:10px;line-height:1.4;color:var(--muted)}
+.recognition-note{margin:12px 0 0;font-size:10px;color:var(--muted)}
+@media(max-width:760px){.recognition-grid{grid-template-columns:1fr}.recognition-grid blockquote{padding:16px}}
 
-/* SOLID ORANGE UNDERLINE */
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 0%;
-  height: 3px;
-  background: var(--accent);
-  transition: width 0.25s ease;
-}
 
-.nav-links a:hover::after,
-.nav-links a.active::after {
-  width: 100%;
-}
+/* Mentee testimonials */
+.mentee-section{margin:42px 0 44px;padding:30px 0;border-bottom:1px solid var(--line)}
+.mentee-section h2{max-width:680px;margin:10px 0 22px;font-size:clamp(23px,2.6vw,32px);line-height:1.2}
+.mentee-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mentee-grid blockquote{margin:0;padding:19px;border:1px solid var(--line);border-radius:5px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.mentee-grid blockquote p{margin:0;color:var(--ink);font-size:13px;line-height:1.6}
+.mentee-grid blockquote footer{display:flex;flex-direction:column;gap:4px}
+.mentee-grid blockquote footer strong{font-size:12px;color:var(--ink)}
+.mentee-grid blockquote footer span{font-size:10px;line-height:1.4;color:var(--muted)}
+.mentee-note{margin:12px 0 0;font-size:10px;color:var(--muted)}
+@media(max-width:700px){.mentee-grid{grid-template-columns:1fr}.mentee-grid blockquote{padding:16px}}
 
-/* =========================
-   HAMBURGER & MOBILE
-========================== */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  width: 28px;
-  cursor: pointer;
-}
 
-.hamburger span {
-  height: 3px;
-  background: #fff;
-  margin: 5px 0;
-  border-radius: 3px;
-  transition: 0.4s;
-}
+/* Advise pillar detail */
+.service-detail{margin:18px 0 20px}
+.service-detail>strong{display:block;font-size:12px;color:var(--ink);margin-bottom:10px}
+.service-detail ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.service-detail li{font-size:12px;line-height:1.5;color:var(--muted)}
+.service-detail li b{color:var(--ink)}
 
-.hamburger.active span:nth-child(1) {
-  transform: rotate(45deg) translate(5px,5px);
-}
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-.hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(6px,-6px);
-}
 
-.mobile-menu {
-  position: fixed;
-  inset: 0;
-  background: rgba(10,10,14,0.97);
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 2.2rem;
-  z-index: 999;
-}
+/* Strategic positioning and founder credibility additions */
+.positioning{background:var(--soft, #f5f7f5)}
+.positioning-inner{max-width:920px}
+.positioning-inner h2{max-width:850px}
+.positioning-lead{font-size:clamp(1.2rem,2.1vw,1.65rem);line-height:1.45;font-weight:550;max-width:850px;color:var(--ink,#17221d)}
+.positioning-inner>p:last-child{max-width:800px}
+.credibility-section{margin:clamp(38px,6vw,76px) 0 0;padding:clamp(28px,4vw,48px);border:1px solid var(--line,#e2e7e3);border-radius:22px;background:#fff}
+.credibility-section h2{max-width:800px}
+.credibility-section>p{max-width:900px}
+.credibility-intro{font-size:1.12rem;line-height:1.7;font-weight:500}
+.credibility-conclusion{margin-top:24px;padding-top:20px;border-top:1px solid var(--line,#e2e7e3);font-size:1.15rem;font-weight:650;color:var(--ink,#17221d)}
+.credibility-signals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.credibility-signals article{padding:18px;border:1px solid var(--line,#e2e7e3);border-radius:14px;background:var(--soft,#f7f9f7);display:flex;flex-direction:column;gap:7px}
+.credibility-signals strong{font-size:.98rem;color:var(--ink,#17221d)}
+.credibility-signals span{font-size:.9rem;line-height:1.55;color:var(--muted,#58645d)}
+@media(max-width:680px){.credibility-section{padding:22px 18px;border-radius:16px}.credibility-signals{grid-template-columns:1fr}.positioning-lead{font-size:1.2rem}}
 
-.mobile-menu a {
-  font-size: 1.8rem;
-  font-weight: 600;
-}
-
-/* =========================
-   PAGE SYSTEM
-========================== */
-.page {
-  display: none;
-  min-height: 100vh;
-  padding: 150px 1.6rem 120px;
-  position: relative;
-  overflow: hidden;
-}
-
-.page.active {
-  display: block;
-}
-
-/* =========================
-   SECTION ANIMATIONS
-========================== */
-.animate {
-  opacity: 0;
-  transform: translateY(24px);
-  animation: fadeUp 0.8s ease forwards;
-}
-
-.delay-1 { animation-delay: 0.15s; }
-.delay-2 { animation-delay: 0.3s; }
-.delay-3 { animation-delay: 0.45s; }
-.delay-4 { animation-delay: 0.6s; }
-
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.container {
-  max-width: 1200px;
-  margin: auto;
-  position: relative;
-  z-index: 2;
-}
-
-/* =========================
-   HERO
-========================== */
-.hero h1 {
-  font-size: clamp(2.3rem, 4vw, 3.4rem);
-  max-width: 780px;
-  letter-spacing: -0.035em;
-  margin-bottom: 1.4rem;
-}
-
-.hero p {
-  max-width: 720px;
-  color: var(--muted);
-  margin-bottom: 1.2rem;
-}
-
-.cta-btn {
-  display: inline-block;
-  margin-top: 2.6rem;
-  padding: 14px 36px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #000;
-  font-weight: 600;
-  transition: all 0.3s ease;
-}
-
-.cta-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 40px rgba(255,152,0,0.35);
-}
-
-/* =========================
-   SHAPES
-========================== */
-.shape {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(18px);
-  opacity: 0.18;
-  animation: drift 26s ease-in-out infinite;
-  z-index: 1;
-}
-
-.shape.accent { background: var(--accent-soft); }
-.shape.teal { background: var(--teal-soft); }
-.shape.slate { background: var(--slate-soft); }
-
-@keyframes drift {
-  0% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-60px) scale(1.05); }
-  100% { transform: translateY(0) scale(1); }
-}
-
-/* =========================
-   GRID / CARDS
-========================== */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
-  gap: 2.4rem;
-  margin-top: 3.4rem;
-}
-
-.card {
-  background: var(--card);
-  border-radius: 24px;
-  padding: 2.4rem;
-  border: 1px solid var(--border);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 28px 60px rgba(0,0,0,0.6);
-}
-
-/* =========================
-   CONTACT
-========================== */
-.contact-box {
-  background: var(--card);
-  padding: 2.8rem;
-  border-radius: 26px;
-  max-width: 720px;
-  margin-top: 2.8rem;
-  border: 1px solid var(--border);
-}
-
-.contact-email a {
-  color: var(--accent);
-  font-weight: 600;
-  border-bottom: 2px solid transparent;
-  transition: all 0.25s ease;
-}
-
-.contact-email a:hover {
-  border-bottom: 2px solid var(--accent);
-  transform: translateY(-2px);
-}
-
-/* =========================
-   FOOTER
-========================== */
-footer {
-  background: #0A0C10;
-  text-align: center;
-  padding: 3rem 1.5rem;
-  color: var(--muted);
-}
-
-/* =========================
-   RESPONSIVE
-========================== */
-@media(max-width: 900px){
-  .nav-links { display:none; }
-  .hamburger { display:flex; }
-}
-
-@media(max-width: 768px){
-  .shape { display:none; }
-}
 </style>
 </head>
-
 <body>
-
-<!-- NAV -->
-<nav class="navbar">
-  <div class="logo" onclick="showPage('home')">💡 Applying Intelligence</div>
-  <ul class="nav-links">
-    <li><a class="active" onclick="showPage('home')">Home</a></li>
-    <li><a onclick="showPage('Point of View')">Point of View</a></li>
-    <li><a onclick="showPage('services')">Services</a></li>
-    <li><a onclick="showPage('insights')">Insights</a></li>
-    <li><a onclick="showPage('about')">About</a></li>
-    <li><a onclick="showPage('contact')">Contact</a></li>
-  </ul>
-  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </div>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a onclick="showPage('home')">Home</a>
-  <a onclick="showPage('services')">Services</a>
-  <a onclick="showPage('insights')">Insights</a>
-  <a onclick="showPage('about')">About</a>
-  <a onclick="showPage('contact')">Contact</a>
-</div>
-
-<!-- HOME -->
-<div id="home" class="page active">
-  <div class="shape accent" style="width:260px;height:260px;top:18%;left:-120px;"></div>
-  <div class="shape teal" style="width:200px;height:200px;top:55%;right:-100px;"></div>
-
-  <div class="container">
-    <p class="animate delay-1"><strong><h1><b>AI fails when decisions aren’t redesigned.</b></h1></strong></p>
-    <p class="animate delay-2"><br>
-      When systems act at scale,<br>
-       ambiguity turns into exposure.
-      <br><br><i>The question isn’t what the system decided.,/i.<br>
-     <i>It’s who decided to let the system decide.</i><br><br>
-
-	<b>This is where control quietly shifts away from the organization.</b>
-    </p>
-    <a class="cta-btn animate delay-3" onclick="showPage('Point of View')">Read our point of view</a>
-  </div>
-</div>
-
-<!-- POINT OF VIEW -->
-<div id="Point of View" class="page">
-  <div class="shape accent" style="width:260px;height:260px;top:18%;left:-120px;"></div>
-  <div class="shape teal" style="width:200px;height:200px;top:55%;right:-100px;"></div>
-
-  <div class="container">
-    <p class="animate delay-1"><strong>Most discussions about AI focus on capability.</strong></p>
-    <p class="animate delay-2"><br>
-      <ul><li>That’s understandable.</li><br>
-       <li>Capability is visible.</li><br>
-       <li>Decisions are not.</li></ul><br>
-
-	<strong>In real systems, outcomes are shaped long before a model is deployed.</strong><br><br>
-
-       <strong>They are shaped by choices that rarely receive the same scrutiny:</strong><br><br>
-
-       <ul><li>which decisions are delegated,</li><br>
-       <li>which trade-offs are accepted,</li><br>
-       <li>and who remains accountable when things go wrong.</li></ul><br>
-       <strong><i>AI does not introduce these questions.</strong><br>
-      <strong><i>It makes them impossible to ignore.</strong></i><br><br>
-      <strong><i>When intelligence is added to an existing system, one of two things happens.</strong><br><br>
-      <strong><i>Either decision-making is redesigned deliberately,</strong><br>
-      <strong><i>or existing assumptions are automated and enforced at scale.</strong><br><br>
-      <strong>The second path is far more common.</strong><br>
-      <strong>It is also where most failures begin.</strong><br><br>
-      <strong>Not because the system was inaccurate,</strong><br>
-      <strong>but because responsibility became unclear.</strong><br>
-      <strong><i>This is the part that is often missed.</strong><br><br>
-      <strong><i>AI systems do not fail loudly at first.</strong><br>
-      <strong><i>They fail quietly, by normalizing outcomes that no one explicitly chose.</strong><br><br>
-      <strong>By the time those outcomes are questioned,</strong><br>
-      <strong>the original decisions are no longer owned by anyone.</strong><br><br>
-      <strong>At that point, the failure appears technical.</strong><br>
-      <strong>In reality, it is organizational.</strong><br>
-      <strong><i>Our view is simple.</strong><br><br>
-      <strong><i>If a decision cannot be clearly explained,</strong><br>
-      <strong><i>it should not be automated.</strong><br><br>
-      <strong>intelligence will only increase exposure.</strong><br>
-      <strong>And if an organization is unwilling to redesign how decisions are made,</strong><br><br>
-      <strong>At that point, the failure appears technical.</strong><br>
-      <strong>adding AI will not make it more effective - only faster.</strong><br>
-      <strong><i>This practice exists to work at that layer.</strong><br><br>
-      <strong><i>Before deployment.</strong><br>
-      <strong><i>Before scale.</strong><br><br>
-      <strong>Before responsibility becomes diffuse.</strong><br><br>
-      <strong>That work is rarely visible.</strong><br>
-      <strong>But it is where outcomes are decided.</strong><br>
-   </p>
-    
-  </div>
-</div>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Services | Applying Intelligence</title>
-
-  <style>
-    /* ====== Base Reset ====== */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: #0e0f12;
-      color: #e6e6e6;
-      line-height: 1.6;
-    }
-
-    /* ====== Layout ====== */
-    .page {
-      padding: 100px 0;
-      position: relative;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ====== Typography ====== */
-    .page-title {
-      font-size: 2.3rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .section-title {
-      font-size: 1.4rem;
-      font-weight: 600;
-      margin-bottom: 24px;
-      margin-top: 0;
-    }
-
-    .engagement-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .body-text {
-      font-size: 1rem;
-      line-height: 1.75;
-      margin-bottom: 18px;
-      max-width: 760px;
-      color: #d8d8d8;
-    }
-
-    .body-text.emphasis {
-      font-style: italic;
-      color: #cfcfcf;
-    }
-
-    /* ====== Spacing ====== */
-    .spacer-md { height: 24px; }
-    .spacer-lg { height: 48px; }
-    .spacer-xl { height: 72px; }
-
-    /* ====== Engagement Blocks ====== */
-    .engagement {
-      margin-bottom: 32px;
-    }
-
-    /* ====== CTA ====== */
-    .contact-link {
-      display: inline-block;
-      margin-top: 14px;
-      font-weight: 600;
-      color: #ffa500;
-      text-decoration: none;
-    }
-
-    .contact-link:hover {
-      text-decoration: underline;
-    }
-
-    /* ====== Accent Shape ====== */
-    .shape.accent {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      background: rgba(255, 165, 0, 0.08);
-      top: 30%;
-      left: -100px;
-      border-radius: 50%;
-    }
-
-    /* ====== Responsive ====== */
-    @media (max-width: 768px) {
-      .page {
-        padding: 70px 0;
-      }
-
-      .page-title {
-        font-size: 2rem;
-      }
-
-      .section-title {
-        font-size: 1.25rem;
-      }
-
-      .body-text {
-        font-size: 0.95rem;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <!-- SERVICES -->
-  <section id="services" class="page">
-    <div class="shape accent"></div>
-
-    <div class="container">
-
-      <h2 class="page-title">Services</h2>
-
-      <div class="spacer-xl"></div>
-
-      <!-- Where Judgment Breaks -->
-      <h3 class="section-title">Where Judgment Breaks</h3>
-
-      <p class="body-text">
-        Most AI failures are not errors.
-        They are judgments made implicitly and enforced at scale.
-      </p>
-
-      <p class="body-text">
-        These judgments rarely appear as decisions.
-        They show up as defaults — what gets optimized, what gets ignored,
-        and who absorbs the downside when the system is wrong.
-      </p>
-
-      <p class="body-text">
-        Once enforced at scale, these judgments become difficult to reverse
-        and impossible to fully trace.
-      </p>
-
-      <div class="spacer-lg"></div>
-
-      <!-- Why Cost Shows Up Late -->
-      <h3 class="section-title">Why Cost Shows Up Late</h3>
-
-      <p class="body-text">
-        The largest costs in AI initiatives rarely appear at the start.
-        They surface later, after systems are deployed and assumptions harden.
-      </p>
-
-      <p class="body-text">
-        Cost shows up as rework after deployment,
-        delayed accountability,
-        regulatory or reputational exposure,
-        and decisions that become expensive to unwind.
-      </p>
-
-      <p class="body-text emphasis">
-        In complex systems, the most valuable outcome
-        is often the decision not taken.
-      </p>
-
-      <div class="spacer-lg"></div>
-
-      <!-- How We Engage -->
-      <h3 class="section-title">How We Engage</h3>
-
-      <p class="body-text">
-        The work above shows up in different forms,
-        depending on context, seniority, and consequence.
-      </p>
-
-      <p class="body-text">
-        Engagements may be conducted
-        <strong>online</strong>, <strong>face-to-face</strong>, or in
-        <strong>closed-room settings</strong>,
-        based on what the situation demands.
-      </p>
-
-      <div class="spacer-md"></div>
-
-      <div class="engagement">
-        <div class="engagement-title">Advisory & Consulting</div>
-        <p class="body-text">
-          Decision-focused consulting engagements with senior leaders and leadership teams.
-          Typically time-bound, scoped around specific judgments,
-          and conducted either online or in person.
-        </p>
-      </div>
-
-      <div class="engagement">
-        <div class="engagement-title">Mentoring & Executive Coaching</div>
-        <p class="body-text">
-          One-on-one or small-group mentoring and coaching for leaders
-          operating under uncertainty, complexity, and time pressure.
-          Delivered online or face-to-face.
-        </p>
-      </div>
-
-      <div class="engagement">
-        <div class="engagement-title">Leadership Training, Workshops & Industry Sessions</div>
-        <p class="body-text">
-          Structured training programs and workshops for leadership teams,
-          boards, and senior practitioners.
-          Delivered virtually or in person, often in closed-room formats.
-        </p>
-      </div>
-
-      <div class="engagement">
-        <div class="engagement-title">Masterclasses & Deep Learning Sessions</div>
-        <p class="body-text">
-          Invite-only masterclasses for experienced professionals.
-          Not introductory and not technical.
-          Focused on judgment, consequence, and second-order effects.
-        </p>
-      </div>
-
-      <div class="spacer-lg"></div>
-
-      <!-- Where We Do Not Engage -->
-      <h3 class="section-title">Where We Do Not Engage</h3>
-
-      <p class="body-text">
-        This work is not implementation support,
-        tool selection,
-        or experimentation without ownership.
-      </p>
-
-      <p class="body-text emphasis">
-        We work upstream of all three.
-      </p>
-
-      <div class="spacer-xl"></div>
-
-      <!-- CTA -->
-      <p class="body-text">
-        If this way of thinking resonates,
-        we can discuss whether the work makes sense.
-      </p>
-
-      <a class="contact-link" onclick="showPage('contact')">Contact →</a>
-     
-
-    </div>
-  </section>
-
-<!-- INSIGHTS -->
-<div id="insights" class="page">
-  <div class="shape teal"></div>
-
-  <div class="container">
-    <h2>Insights</h2>
-
-    <p class="intro">
-      These are not opinions or trends.
-      They are patterns observed where intelligence, scale,
-      and irreversible decisions intersect.
-    </p>
-
-    <div class="grid">
-
-      <div class="card">
-        <h3>The Illusion of Simplicity</h3>
-        <p>
-          Intelligence rarely fails loudly.
-          It fails quietly - when complexity is hidden behind clean interfaces
-          and unresolved decisions are treated as implementation details.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Quick Wins Don’t Compound</h3>
-        <p>
-          Speed without judgment scales confusion.
-          What moves fast in isolation often creates drag, cost,
-          and exposure once systems operate at scale.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>After Deployment</h3>
-        <p>
-          Most learning begins only after systems are live.
-          By then, assumptions have hardened
-          and reversibility is already constrained.
-        </p>
-      </div>
-
-    </div>
-
-    <p class="closing">
-      <br>If these patterns resonate, they point to decisions that need redesign - not optimization.
-    </p>
-
-  </div>
-</div>
-
-<!-- ABOUT PAGE -->
-<section id="about" class="page">
-  <div class="container" style="max-width:900px;">
-
-    <h1 style="
-      font-size: clamp(2rem, 3vw, 2.6rem);
-      font-weight: 600;
-      margin-bottom: 36px;
-    ">
-      About
-    </h1>
-
-    <p style="
-      font-size: 1.05rem;
-      line-height: 1.75;
-      margin-bottom: 22px;
-      color: #d6d6d6;
-      max-width: 760px;
-    ">
-      Applying Intelligence is an independent practice focused on how decisions
-      behave once intelligence operates at scale. AI is changing business. But are we changing the way we think, decide and create value.
-    </p>
-
-    <p style="
-      font-size: 1.05rem;
-      line-height: 1.75;
-      margin-bottom: 22px;
-      color: #d6d6d6;
-      max-width: 760px;
-    ">
-      Applying Intelligence explores what happens when AI becomes part of real businesses, real decisions and real lives.
-    </p>
-
-    <p style="
-      font-size: 1.05rem;
-      line-height: 1.75;
-      margin-bottom: 34px;
-      color: #d6d6d6;
-      max-width: 760px;
-    ">
-      We look beyond models, algorithms and tools to examine what truly matters: AI strategy, business value, leadership, technology, data and human judgment.
-    </p>
-
-    <!-- Structural triad -->
-    <div style="margin: 18px 0 34px;">
-      <div style="font-size:1.05rem; line-height:1.9; color:#e6e6e6;">
-        Are we solving the right problems? Are AI investments delivering returns? Are we making better decisions, or simply making them faster?<br><br>
-      </div>
-      <div style="font-size:1.05rem; line-height:1.9; color:#e6e6e6;">
-        No hype. No technology worship. No trend-chasing. Just independent perspectives, challenging questions and clear thinking. <br><br>
-      </div>
-      <div style="font-size:1.05rem; line-height:1.9; color:#e6e6e6;">
-        For CEOs, founders, board members, business leaders, technology executives, consultants, investors and professionals shaping the future. <br>
-      </div>
-    </div>
-
-    <p style="
-      font-size: 1.05rem;
-      line-height: 1.75;
-      margin-bottom: 22px;
-      color: #d6d6d6;
-      max-width: 760px;
-    ">
-      Adopting AI is easy. Making it matter is the real challenge.
-    </p>
-
-    <p style="
-      font-size: 1.05rem;
-      line-height: 1.75;
-      margin-bottom: 48px;
-      color: #d6d6d6;
-      max-width: 760px;
-    ">
-      Applying Intelligence works at the boundary where accountability, judgment,
-      and scale intersect.
-    </p>
-
-    <!-- Quiet CTA -->
-    <a href="#contact" class="contact-link" onclick="showPage('contact')" style="display: inline-block; font-size: 1rem; font-weight: 500; color: #ff9800; text-decoration: none; cursor: pointer;"> Continue the conversation →
-    </a>
-
+<header class="header" id="top"><div class="wrap nav">
+<a class="brand" href="#top" aria-label="Applying Intelligence home" onclick="window.scrollTo({top:0,behavior:'instant'});return false;"><img src="data:image/webp;base64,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" alt="Applying Intelligence logo"><span><strong>APPLYING INTELLIGENCE</strong><small>MAKE INTELLIGENCE MATTER</small></span></a>
+<nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="#approach">Our approach</a><a href="#work">What we do</a><a href="#audiences">Who we work with</a><a href="#thinking">Our thinking</a><a href="#about">About</a></nav>
+<a class="cta" href="#contact">Start a conversation <span class="arrow">↗</span></a>
+<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="hero-grid"><div><span class="eyebrow">Beyond the algorithm</span>
+<h1>The question isn't what AI can do. It's <span class="highlight">what your organisation should do with it.</span></h1>
+<p class="lead">Applying Intelligence helps organisations make consequential decisions about data and AI—connecting technological possibilities to business priorities, organisational realities and the economics of execution.</p>
+<div class="actions"><a class="cta" href="mailto:contact@applyingintelligence.ai?subject=Enquiry%20%E2%80%94%20Applying%20Intelligence">Start a conversation <span class="arrow">↗</span></a><a class="cta cta-outline" href="#approach">Explore our approach <span class="arrow">↓</span></a></div></div>
+<aside class="hero-aside"><p><strong>A capability is not a business case.</strong></p><p>An implementation is not an outcome. And efficiency is not automatically value.</p><p>The real question is whether applying the technology makes a meaningful difference—and whether the consequences are worth it.</p></aside></div>
+<div class="hero-meta"><span>Data · AI · Business strategy · Human capability</span><span>Understanding precedes operation.</span></div>
+</div></section>
+
+<section class="positioning section" aria-labelledby="positioning-title">
+  <div class="wrap positioning-inner">
+    <span class="eyebrow">The value of applying intelligence</span>
+    <h2 id="positioning-title">Intelligence matters when it changes the quality of decisions.</h2>
+    <p class="positioning-lead">We connect technology with the realities of business, and knowledge with the judgement required to act.</p>
+    <p>Drawing on industry experience, consulting and advisory perspectives, and deep engagement with professionals across data, AI and emerging technologies, we help people and organisations move beyond understanding what technology can do to deciding what is worth doing—and what its consequences will be.</p>
   </div>
 </section>
 
-<!-- CONTACT -->
-<div id="contact" class="page">
-  <div class="shape accent" style="width:200px;height:200px;top:25%;right:-90px;"></div>
-  <div class="container">
-    <h2 class="animate">Contact</h2>
-    <div class="contact-box animate delay-1">
-      <p>If these ideas resonate and the questions feel consequential, thoughtful outreach is welcome.</p>
-      <p class="contact-email">
-        <a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a>
-      </p>
+<section class="point section"><div class="wrap point-grid"><div><span class="eyebrow">The question behind the technology</span></div><div>
+<h2>A model can produce an answer. <em>It cannot tell you whether you asked the right question.</em></h2>
+<p>Every consequential use of data or AI begins before a tool is selected. It begins with understanding the problem, the decision that needs to change, the people affected and the consequences that may follow.</p>
+<p>Without that understanding, even capable technology can make the wrong decision faster—and at greater scale.</p>
+<div class="statement">Better technology cannot compensate for a poorly understood problem.</div>
+</div></div></section>
+
+<section class="method section" id="approach"><div class="wrap">
+<div class="section-intro"><span class="eyebrow">Our approach</span><h2>Reality before assumptions. Economics before strategy. Evidence before conviction.</h2><p>A continuous decision cycle: understand what is happening, make choices with their consequences in view, act, and let evidence reshape what happens next.</p></div>
+<div class="method-grid" aria-label="Seven-stage continuous decision cycle">
+<article class="step"><b>01 / UNDERSTAND</b><h3>Understand reality.</h3><p>Establish what is happening, using evidence and context—not just the stated problem.</p></article>
+<article class="step"><b>02 / CHALLENGE</b><h3>Challenge assumptions.</h3><p>Test beliefs and hypotheses. Separate what is known from what is merely accepted.</p></article>
+<article class="step"><b>03 / ESTABLISH</b><h3>Establish economic consequences.</h3><p>Examine costs, benefits, opportunity costs, risks and the price of inaction.</p></article>
+<article class="step"><b>04 / FORMULATE</b><h3>Formulate strategy.</h3><p>Choose where to focus, what to prioritise and what not to pursue.</p></article>
+<article class="step"><b>05 / EXECUTE</b><h3>Execute.</h3><p>Turn strategic choices into coordinated action across people, processes and technology.</p></article>
+<article class="step"><b>06 / MEASURE</b><h3>Measure what actually happened.</h3><p>Compare real outcomes with intent. Account for value created and consequences incurred.</p></article>
+<article class="step"><b>07 / RECONSIDER</b><h3>Reconsider everything.</h3><p>Revisit the understanding, assumptions, economics and strategy in light of the evidence.</p></article>
+<div class="method-loop"><div><strong>And repeat.</strong><span>What we learn sends us back to reality—with better questions.</span></div></div>
+</div>
+<div class="method-note"><span>Not a one-way project checklist. A continuous cycle of decision, action and learning.</span><span>Evidence can change the direction.</span></div>
+</div></section>
+
+<section class="services section" id="work"><div class="wrap">
+<div class="section-intro"><span class="eyebrow">What we do</span><h2>Three connected areas of work.</h2><p>Strategic thinking, practical capability and original ideas — connected by a shared focus on applying intelligence well.</p></div>
+<div class="cards3">
+<article class="service"><div class="number">01 / ADVISE</div><h3>Make the decisions that determine whether AI creates value.</h3><p>Technology investment is not a strategy. And adopting AI is not the same as creating business value.</p><p>Applying Intelligence works with organisations to examine where data and AI can make a meaningful difference, which opportunities deserve attention, and what needs to be true for those investments to deliver.</p><div class="service-detail"><strong>Areas of advisory</strong><ul><li><b>AI &amp; Data Strategy:</b> Align technology ambition with business priorities.</li><li><b>Opportunity Assessment:</b> Distinguish commercially meaningful opportunities from technological distractions.</li><li><b>Investment &amp; Prioritisation:</b> Evaluate where to invest, what to defer and what not to pursue.</li><li><b>Organisational Readiness:</b> Examine data, people, processes, governance and execution capabilities.</li><li><b>Strategic Decision Support:</b> Challenge assumptions and bring independent perspective to consequential technology decisions.</li></ul></div><a class="text-link" href="#contact">Discuss an advisory need <span>↗</span></a></article>
+<article class="service"><div class="number">02 / ENABLE</div><h3>Turn knowledge into organisational capability.</h3><p>Help people and institutions develop the understanding, skills and judgement to work confidently with data, analytics and AI.</p><div class="service-detail"><strong>Areas of capability development</strong><ul><li><b>Executive &amp; Leadership Development:</b> Equip decision-makers to understand AI, assess its implications and ask better questions.</li><li><b>Corporate Learning:</b> Develop practical data, analytics and AI capabilities aligned with organisational needs.</li><li><b>Institutional Partnerships:</b> Collaborate with universities, business schools and learning partners on industry-relevant programmes.</li></ul></div><a class="text-link" href="#contact">Discuss a capability need <span>↗</span></a></article>
+<article class="service"><div class="number">03 / THINK</div><h3>Question the assumptions behind the technology.</h3><p>Independent perspectives that look beyond the promise of new technology to examine what it changes, what it costs and what organisations may be overlooking.</p><div class="service-detail"><strong>What we examine</strong><ul><li><b>First-principles thinking:</b> Challenge conventional assumptions about data, AI and business.</li><li><b>Decision economics:</b> Examine trade-offs, hidden costs, risk and the difference between efficiency and value.</li><li><b>Human &amp; organisational consequences:</b> Explore how technology reshapes judgement, accountability, work and institutions.</li></ul></div><a class="text-link" href="#thinking">Explore our thinking <span>↗</span></a></article>
+</div></div></section>
+
+<section class="audiences section" id="audiences"><div class="wrap">
+<div class="section-intro"><span class="eyebrow">Who we work with</span><h2>Different contexts. Different challenges. A shared need to apply intelligence.</h2><p>We work with people and organisations facing consequential questions about data, AI, business decisions and capability.</p></div>
+<div class="cards2">
+<article class="audience"><div class="tag">Institutional partnerships</div><h3>Universities &amp; educational institutions</h3><p>We collaborate with universities, business schools and learning partners to bring industry relevance into data, analytics and AI education. This can include curriculum development, specialist programmes and capability initiatives that connect academic learning with professional application.</p><a class="text-link" href="#contact">Discuss an institutional partnership <span>↗</span></a></article>
+<article class="audience"><div class="tag">Enterprise strategy</div><h3>Enterprise leaders &amp; decision-makers</h3><p>We work with business leaders to examine where data and AI can create meaningful value, which opportunities deserve attention and what needs to be in place to pursue them. The focus is on better strategic decisions—not technology adoption for its own sake.</p><a class="text-link" href="#contact">Discuss a strategic challenge <span>↗</span></a></article>
+<article class="audience"><div class="tag">Technology leadership</div><h3>Technology leaders &amp; professionals</h3><p>We help connect technical possibilities with business priorities. The work spans data science, machine learning, AI systems and emerging technologies, with an emphasis on understanding the choices, trade-offs and practical implications.</p><a class="text-link" href="#contact">Discuss a technology or capability challenge <span>↗</span></a></article>
+<article class="audience"><div class="tag">Workforce capability</div><h3>Corporate learning &amp; capability teams</h3><p>We collaborate with organisations and learning teams to shape data, analytics and AI learning around business context and workforce needs. The aim is to develop more than familiarity with tools: the understanding and judgement required to apply them effectively.</p><a class="text-link" href="#contact">Discuss a capability partnership <span>↗</span></a></article>
+</div></div></section>
+
+<section class="value section"><div class="wrap">
+<div class="section-intro value-intro"><span class="eyebrow">A way to think about value</span><h2>Technology creates potential. It does not guarantee value.</h2><p>Business value emerges only when technological capability is directed at a real need, applied in its organisational context and justified by the consequences.</p></div>
+<div class="value-flow" aria-label="Four connected conditions for turning technological capability into business value">
+<article class="value-stage"><div class="value-number">01 / CAPABILITY</div><h3>What can the technology do?</h3><p>Understand what it can reliably deliver, where it falls short and what it makes possible.</p><div class="value-test">The test: capability and limits.</div></article>
+<article class="value-stage"><div class="value-number">02 / UNDERSTANDING</div><h3>Are we solving the right problem?</h3><p>Understand the business need, the people and processes involved, and the context in which the technology must work.</p><div class="value-test">The test: relevance to reality.</div></article>
+<article class="value-stage"><div class="value-number">03 / APPLICATION</div><h3>Can it work in practice?</h3><p>Connect the capability to real workflows, adoption, skills, governance and accountability.</p><div class="value-test">The test: effective application.</div></article>
+<article class="value-stage"><div class="value-number">04 / ECONOMICS</div><h3>Is the consequence worth it?</h3><p>Assess realised benefits alongside total costs, risks, dependencies and unintended consequences.</p><div class="value-test">The test: net value over time.</div></article>
+</div>
+<div class="value-conclusion"><strong>Capability creates potential. Understanding directs it. Application puts it to work. Economics tells us whether it was worth doing.</strong><span>Technology is an input. Value is a consequence that must be demonstrated.</span></div>
+<p class="value-footnote">These are connected conditions, not a guaranteed or strictly linear formula. Weakness in any one can undermine the value of the whole.</p>
+</div></section>
+
+<section class="thinking section" id="thinking"><div class="wrap">
+<div class="section-intro"><span class="eyebrow">Our thinking</span><h2>Technology is moving faster than the questions being asked about it.</h2><p>We examine the assumptions, incentives and consequences behind data and AI—not just what the technology makes possible, but what its application means for decisions, organisations and people.</p></div>
+<div class="thoughts">
+<article class="thought"><div class="tag">Judgement &amp; accountability</div><h3>The AI blind spot</h3><p>An AI system can be technically impressive and still support a poor decision. The blind spot often lies beyond the model: in the assumptions, data, incentives and accountability structures surrounding its use. The question is not only whether the system works, but whether the decision it informs deserves to be made.</p><a class="text-link" href="#contact">Discuss this question <span>↗</span></a></article>
+<article class="thought"><div class="tag">Decision economics</div><h3>Price is what AI saves you. Value is what it costs you.</h3><p>Savings are easy to count. The wider costs of changing how work gets done can be harder to see—in displaced effort, new dependencies, weakened judgement, operational risk or lost trust. A serious assessment of AI value must look beyond the visible efficiency gain.</p><a class="text-link" href="#contact">Discuss this question <span>↗</span></a></article>
+<article class="thought"><div class="tag">Human agency</div><h3>A human in the loop is not necessarily a human in control.</h3><p>Having a person review an AI output does not automatically create meaningful oversight. Control depends on whether that person has the context, competence, authority and time to question, challenge or override the system—and whether someone remains accountable for the outcome.</p><a class="text-link" href="#contact">Discuss this question <span>↗</span></a></article>
+</div>
+</div></section>
+
+<section class="about section" id="about"><div class="wrap">
+<div class="about-founder">
+  <div class="founder-identity">
+    <img class="founder-photo" src="data:image/jpeg;base64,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" alt="Portrait of Manjunatha Gummarraju">
+    <div class="founder-name">
+      <span class="eyebrow">Founder · Applying Intelligence</span>
+      <h2>Manjunatha Gummarraju</h2>
+      <p class="founder-role">Strategic Consultant &amp; Advisor</p>
+      <p class="founder-domain">Data · AI · Business Strategy</p>
     </div>
   </div>
+  <div class="founder-social" aria-label="Professional profiles and channels">
+    <span class="eyebrow">Connect &amp; Explore</span>
+    <div class="founder-social-links">
+      <a href="https://www.linkedin.com/in/manjunathagummaraju/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn personal profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.45H4.96V9.5h2.97v8.95ZM6.45 8.28a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12 10.17h-2.96v-4.35c0-1.04-.02-2.38-1.45-2.38-1.45 0-1.67 1.13-1.67 2.3v4.43H9.41V9.5h2.84v1.22h.04c.4-.74 1.36-1.52 2.8-1.52 3 0 3.56 1.97 3.56 4.53v4.72Z"/></svg>
+        <span>LinkedIn <small>Personal profile</small></span><b aria-hidden="true">↗</b>
+      </a>
+      <a href="https://www.linkedin.com/company/applyingintelligence/" target="_blank" rel="noopener noreferrer" aria-label="Applying Intelligence LinkedIn page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.45H4.96V9.5h2.97v8.95ZM6.45 8.28a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12 10.17h-2.96v-4.35c0-1.04-.02-2.38-1.45-2.38-1.45 0-1.67 1.13-1.67 2.3v4.43H9.41V9.5h2.84v1.22h.04c.4-.74 1.36-1.52 2.8-1.52 3 0 3.56 1.97 3.56 4.53v4.72Z"/></svg>
+        <span>LinkedIn <small>Applying Intelligence</small></span><b aria-hidden="true">↗</b>
+      </a>
+      <a href="https://www.youtube.com/@ApplyingIntelligence" target="_blank" rel="noopener noreferrer" aria-label="Applying Intelligence YouTube channel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.57 12 3.57 12 3.57s-7.55 0-9.4.51A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.51 9.4.51 9.4.51s7.55 0 9.4-.51a3 3 0 0 0 2.1-2.12A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.55 15.6V8.4L15.8 12l-6.25 3.6Z"/></svg>
+        <span>YouTube <small>Applying Intelligence</small></span><b aria-hidden="true">↗</b>
+      </a>
+    </div>
+    <div class="education-destination">
+      <span class="eyebrow">Education &amp; Learning</span>
+      <a href="https://www.youtube.com/@datasciencegalaxy" target="_blank" rel="noopener noreferrer" aria-label="Visit Data Science Galaxy YouTube channel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.57 12 3.57 12 3.57s-7.55 0-9.4.51A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.51 9.4.51 9.4.51s7.55 0 9.4-.51a3 3 0 0 0 2.1-2.12A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.55 15.6V8.4L15.8 12l-6.25 3.6Z"/></svg>
+        <span>Data Science Galaxy<small>Technical learning in Data Science, ML &amp; AI</small></span>
+        <b aria-hidden="true">↗</b>
+      </a>
+    </div>
+  </div>
+  <div class="about-copy">
+    <span class="eyebrow">About</span>
+    <h2>Turning intelligence into better business decisions.</h2>
+    <p class="lead">I work at the intersection of data, artificial intelligence and business strategy—helping organisations think through what matters, make sound technology decisions and connect them to business value.</p>
+    <p>My work brings together consulting and advisory with mentoring and capability development. The emphasis is not on technology for its own sake, but on asking better questions, challenging assumptions and making choices that stand up in the real world.</p>
+  </div>
+</div>
+<div class="founder-metrics" aria-label="Professional experience and impact">
+  <div><strong>~30</strong><span>Years of total experience</span></div>
+  <div><strong>10+</strong><span>Years in mentoring, consulting &amp; training</span></div>
+  <div><strong>2,400+</strong><span>Professionals mentored</span></div>
+  <div><strong>4.75+/5</strong><span>Learner rating</span></div>
 </div>
 
-<footer>
-  © 2026 Applying Intelligence · Make Intelligence Matter
-</footer>
+<section class="credibility-section" aria-labelledby="credibility-title">
+  <span class="eyebrow">Industry perspective · Strategic judgement · Real-world impact</span>
+  <h2 id="credibility-title">Beyond technology. Towards better decisions.</h2>
+  <p class="credibility-intro">The value I bring is not confined to technical knowledge or the delivery of learning programmes. It comes from connecting technology with industry experience, consulting and advisory perspectives, business realities and the consequences of decisions.</p>
+  <p>Across nearly three decades of professional experience, I have worked at the intersection of data, analytics, AI, technology and business strategy. I bring that perspective into engagements with organisations, institutions and working professionals—whether the objective is to evaluate a technology opportunity, navigate a strategic choice, develop organisational capability or understand how emerging technologies translate into practical business value.</p>
+  <p>My professional learning and mentoring engagements have involved more than 2,400 professionals across industries and geographies. I have been entrusted with demanding programmes and escalated delivery situations, earned consistently strong learner feedback—including a rating of 4.75+/5—and contributed to conversations that have helped prospective participants establish confidence in professional learning programmes.</p>
+  <p><strong>Industry expertise, recognised beyond the boardroom.</strong> Trusted by learning partners for demanding programmes, invited to engage graduating professionals and sought by universities for industry perspectives on data, AI and emerging technologies.</p>
+  <p>What I bring into these engagements is a perspective shaped by the world beyond the classroom: how organisations operate, how business decisions are made, where technology creates value, where it introduces risk, and why technically sound solutions do not always translate into commercially meaningful outcomes.</p>
+  <p>Whether engaging with a CEO, an institutional leader, a technology professional or a learning partner, the objective is the same: to develop the understanding and judgement required to make better decisions in a world increasingly shaped by technology.</p>
+  <p class="credibility-conclusion">The goal is not simply to know more about technology. It is to make better decisions about what to do with it.</p>
+  <div class="credibility-signals" aria-label="Professional credibility">
+    <article><strong>Trusted delivery</strong><span>Entrusted with demanding programmes and escalated delivery situations.</span></article>
+    <article><strong>Recognised by learners</strong><span>4.75+/5 learner rating and strong feedback through partner-led initiatives.</span></article>
+    <article><strong>Professional reach</strong><span>Working professionals across industries and international geographies.</span></article>
+    <article><strong>Institutional recognition</strong><span>Invited to engage graduating professionals and contribute industry perspectives to university audiences.</span></article>
+  </div>
+</section>
 
+<section class="recognition-section" aria-labelledby="recognition-title">
+  <span class="eyebrow">Independent professional recognition</span>
+  <h2 id="recognition-title">Recognised by peers in the data and AI community.</h2>
+  <div class="recognition-grid">
+    <blockquote>
+      <p>“He brings immense experience in machine learning and predictive modelling and business acumen to deliver actionable insights.”</p>
+      <footer><strong>Tom Ives, Ph.D.</strong><span>AI Applications Architect &amp; Data Scientist</span></footer>
+    </blockquote>
+    <blockquote>
+      <p>“Manjunatha is definitely someone to connect with and learn from!”</p>
+      <footer><strong>Greg Coquillo</strong><span>AI Platform &amp; Infrastructure Product Leader</span></footer>
+    </blockquote>
+    <blockquote>
+      <p>“Absolutely — he’s a very knowledgeable man!”</p>
+      <footer><strong>Andrew Jones</strong><span>AI &amp; Data Science Coach</span></footer>
+    </blockquote>
+  </div>
+  <p class="recognition-note">Selected comments and recommendations originally published on LinkedIn.</p>
+</section>
+<section class="mentee-section" aria-labelledby="mentee-title">
+  <span class="eyebrow">Mentee perspectives</span>
+  <h2 id="mentee-title">What people took away from working with me.</h2>
+  <div class="mentee-grid">
+    <blockquote>
+      <p>“Manju was my mentor … I always found him to be very approachable and enjoy his way of presenting concepts. Picking the right example to explain a concept is his speciality.”</p>
+      <footer><strong>Chandra Prakash Shukla</strong><span>IT Service &amp; Operations Leader</span></footer>
+    </blockquote>
+    <blockquote>
+      <p>“I was impressed with his patience, detailed nature apart from the tremendous knowledge on the subject. His student-friendly teaching skills made difficult concepts appear easy.”</p>
+      <footer><strong>Prashanth Navalagund</strong><span>Global Supply Chain Leader</span></footer>
+    </blockquote>
+    <blockquote>
+      <p>“He was my mentor during Business Analytics course at Great Lakes. He was always there to help me—not just in clearing my doubts but also helped me when I was stuck and confused with how to start my career.”</p>
+      <footer><strong>Lekshmi S Vijay</strong><span>Head of Data Analytics &amp; Supply Chain Operations</span></footer>
+    </blockquote>
+    <blockquote>
+      <p>“Manju is my mentor in Great Lakes … His mentoring during the course duration helped me understand the conceptual and practical application of data science.”</p>
+      <footer><strong>Kumaraguru Raju</strong><span>VP, Senior Delivery Lead</span></footer>
+    </blockquote>
+  </div>
+  <p class="mentee-note">Selected excerpts from recommendations shared by mentees.</p>
+</section>
+<div class="founder-engagement">
+  <span class="eyebrow">Engagement areas</span>
+  <div class="founder-engagement-grid">
+    <article><h3>Data &amp; AI Strategy</h3><p>Shape data and AI investments around real business priorities.</p></article>
+    <article><h3>Business Analytics &amp; Decision Intelligence</h3><p>Turn data into insight that strengthens decisions and performance.</p></article>
+    <article><h3>AI &amp; Analytics Implementation Advisory</h3><p>Connect technical possibilities to practical adoption and business value.</p></article>
+    <article><h3>Executive Capability &amp; Talent Development</h3><p>Develop the skills and judgement to work confidently with data and AI.</p></article>
+  </div>
+</div>
+</div></section>
+
+<section class="contact section" id="contact"><div class="wrap contact-grid">
+<div><span class="eyebrow">Start a conversation</span><h2>Have a question worth examining?</h2><p>Whether you represent an institution, lead a business or technology team, or are exploring professional capability development, begin by telling us what you are trying to achieve.</p></div>
+<div class="contact-side"><a class="cta" href="mailto:contact@applyingintelligence.ai?subject=Enquiry%20%E2%80%94%20Applying%20Intelligence">contact@applyingintelligence.ai <span class="arrow">↗</span></a><small>Your message will open in your email application, addressed to contact@applyingintelligence.ai.</small></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap">
+<div class="footer-top"><a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'instant'});return false;"><img src="data:image/webp;base64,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" alt=""><span><strong>APPLYING INTELLIGENCE</strong><small>MAKE INTELLIGENCE MATTER</small></span></a>
+<nav class="footerlinks" aria-label="Footer navigation"><a href="#approach">Our approach</a><a href="#work">What we do</a><a href="#audiences">Who we work with</a><a href="#thinking">Our thinking</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div>
+<div class="footer-bottom"><span>© <span id="year"></span> Applying Intelligence</span><span>Make Intelligence Matter.</span></div>
+</div></footer>
 <script>
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-
-  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    if (a.textContent.toLowerCase() === id) a.classList.add('active');
-  });
-
-  if (mobileMenu.style.display === 'flex') toggleMenu();
-}
-
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
-
-function toggleMenu() {
-  hamburger.classList.toggle('active');
-  mobileMenu.style.display = mobileMenu.style.display === 'flex' ? 'none' : 'flex';
-}
+(()=>{const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')}))}const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear()})();
 </script>
-
-</body>
-</html>
+</body></html>
