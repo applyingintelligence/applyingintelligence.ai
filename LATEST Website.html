@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Applying Intelligence</title>
+
+<style>
+/* =========================
+   RESET & BASE
+========================== */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(255,176,0,0.05), transparent 40%),
+    radial-gradient(900px 500px at 90% 10%, rgba(94,234,212,0.05), transparent 40%),
+    linear-gradient(180deg, #0F1115, #151924);
+  color: #F5F5F3;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* =========================
+   TOKENS
+========================== */
+:root {
+  --accent: #FF9800;
+  --accent-soft: rgba(255,152,0,0.14);
+  --teal-soft: rgba(94,234,212,0.14);
+  --slate-soft: rgba(148,163,184,0.14);
+  --card: rgba(30,35,48,0.9);
+  --border: rgba(255,255,255,0.08);
+  --muted: #A1A7B3;
+}
+
+/* =========================
+   NAVBAR
+========================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(12,14,18,0.94);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  padding: 1rem 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo {
+  font-size: 1.45rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  position: relative;
+  font-weight: 500;
+  padding: 0.35rem 0;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  opacity: 1;
+}
+
+/* SOLID ORANGE UNDERLINE */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 3px;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* =========================
+   HAMBURGER & MOBILE
+========================== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  width: 28px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  height: 3px;
+  background: #fff;
+  margin: 5px 0;
+  border-radius: 3px;
+  transition: 0.4s;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px,5px);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px,-6px);
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,14,0.97);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2.2rem;
+  z-index: 999;
+}
+
+.mobile-menu a {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* =========================
+   PAGE SYSTEM
+========================== */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 150px 1.6rem 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page.active {
+  display: block;
+}
+
+/* =========================
+   SECTION ANIMATIONS
+========================== */
+.animate {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   HERO
+========================== */
+.hero h1 {
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
+  max-width: 780px;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.4rem;
+}
+
+.hero p {
+  max-width: 720px;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 2.6rem;
+  padding: 14px 36px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(255,152,0,0.35);
+}
+
+/* =========================
+   SHAPES
+========================== */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(18px);
+  opacity: 0.18;
+  animation: drift 26s ease-in-out infinite;
+  z-index: 1;
+}
+
+.shape.accent { background: var(--accent-soft); }
+.shape.teal { background: var(--teal-soft); }
+.shape.slate { background: var(--slate-soft); }
+
+@keyframes drift {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-60px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* =========================
+   GRID / CARDS
+========================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 2.4rem;
+  margin-top: 3.4rem;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 2.4rem;
+  border: 1px solid var(--border);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.6);
+}
+
+/* =========================
+   CONTACT
+========================== */
+.contact-box {
+  background: var(--card);
+  padding: 2.8rem;
+  border-radius: 26px;
+  max-width: 720px;
+  margin-top: 2.8rem;
+  border: 1px solid var(--border);
+}
+
+.contact-email a {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.contact-email a:hover {
+  border-bottom: 2px solid var(--accent);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   FOOTER
+========================== */
+footer {
+  background: #0A0C10;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--muted);
+}
+
+/* =========================
+   RESPONSIVE
+========================== */
+@media(max-width: 900px){
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+}
+
+@media(max-width: 768px){
+  .shape { display:none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="logo" onclick="showPage('home')">💡 Applying Intelligence</div>
+  <ul class="nav-links">
+    <li><a class="active" onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('Point of View')">Point of View</a></li>
+    <li><a onclick="showPage('services')">Services</a></li>
+    <li><a onclick="showPage('insights')">Insights</a></li>
+    <li><a onclick="showPage('about')">About</a></li>
+    <li><a onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('services')">Services</a>
+  <a onclick="showPage('insights')">Insights</a>
+  <a onclick="showPage('about')">About</a>
+  <a onclick="showPage('contact')">Contact</a>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="shape accent" style="width:260px;height:260px;top:18%;left:-120px;"></div>
+  <div class="shape teal" style="width:200px;height:200px;top:55%;right:-100px;"></div>
+
+  <div class="container">
+    <p class="animate delay-1"><strong><h1><b>AI fails when decisions aren’t redesigned.</b></h1></strong></p>
+    <p class="animate delay-2"><br>
+      When systems act at scale,<br>
+       ambiguity turns into exposure.
+      <br><br><i>The question isn’t what the system decided.,/i.<br>
+     <i>It’s who decided to let the system decide.</i><br><br>
+
+	<b>This is where control quietly shifts away from the organization.</b>
+    </p>
+    <a class="cta-btn animate delay-3" onclick="showPage('Point of View')">Read our point of view</a>
+  </div>
+</div>
+
+<!-- POINT OF VIEW -->
+<div id="Point of View" class="page">
+  <div class="shape accent" style="width:260px;height:260px;top:18%;left:-120px;"></div>
+  <div class="shape teal" style="width:200px;height:200px;top:55%;right:-100px;"></div>
+
+  <div class="container">
+    <p class="animate delay-1"><strong>Most discussions about AI focus on capability.</strong></p>
+    <p class="animate delay-2"><br>
+      <ul><li>That’s understandable.</li><br>
+       <li>Capability is visible.</li><br>
+       <li>Decisions are not.</li></ul><br>
+
+	<strong>In real systems, outcomes are shaped long before a model is deployed.</strong><br><br>
+
+       <strong>They are shaped by choices that rarely receive the same scrutiny:</strong><br><br>
+
+       <ul><li>which decisions are delegated,</li><br>
+       <li>which trade-offs are accepted,</li><br>
+       <li>and who remains accountable when things go wrong.</li></ul><br>
+       <strong><i>AI does not introduce these questions.</strong><br>
+      <strong><i>It makes them impossible to ignore.</strong></i><br><br>
+      <strong><i>When intelligence is added to an existing system, one of two things happens.</strong><br><br>
+      <strong><i>Either decision-making is redesigned deliberately,</strong><br>
+      <strong><i>or existing assumptions are automated and enforced at scale.</strong><br><br>
+      <strong>The second path is far more common.</strong><br>
+      <strong>It is also where most failures begin.</strong><br><br>
+      <strong>Not because the system was inaccurate,</strong><br>
+      <strong>but because responsibility became unclear.</strong><br>
+      <strong><i>This is the part that is often missed.</strong><br><br>
+      <strong><i>AI systems do not fail loudly at first.</strong><br>
+      <strong><i>They fail quietly, by normalizing outcomes that no one explicitly chose.</strong><br><br>
+      <strong>By the time those outcomes are questioned,</strong><br>
+      <strong>the original decisions are no longer owned by anyone.</strong><br><br>
+      <strong>At that point, the failure appears technical.</strong><br>
+      <strong>In reality, it is organizational.</strong><br>
+      <strong><i>Our view is simple.</strong><br><br>
+      <strong><i>If a decision cannot be clearly explained,</strong><br>
+      <strong><i>it should not be automated.</strong><br><br>
+      <strong>intelligence will only increase exposure.</strong><br>
+      <strong>And if an organization is unwilling to redesign how decisions are made,</strong><br><br>
+      <strong>At that point, the failure appears technical.</strong><br>
+      <strong>adding AI will not make it more effective - only faster.</strong><br>
+      <strong><i>This practice exists to work at that layer.</strong><br><br>
+      <strong><i>Before deployment.</strong><br>
+      <strong><i>Before scale.</strong><br><br>
+      <strong>Before responsibility becomes diffuse.</strong><br><br>
+      <strong>That work is rarely visible.</strong><br>
+      <strong>But it is where outcomes are decided.</strong><br>
+   </p>
+    
+  </div>
+</div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Services | Applying Intelligence</title>
+
+  <style>
+    /* ====== Base Reset ====== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #0e0f12;
+      color: #e6e6e6;
+      line-height: 1.6;
+    }
+
+    /* ====== Layout ====== */
+    .page {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ====== Typography ====== */
+    .page-title {
+      font-size: 2.3rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      margin-top: 0;
+    }
+
+    .engagement-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .body-text {
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 18px;
+      max-width: 760px;
+      color: #d8d8d8;
+    }
+
+    .body-text.emphasis {
+      font-style: italic;
+      color: #cfcfcf;
+    }
+
+    /* ====== Spacing ====== */
+    .spacer-md { height: 24px; }
+    .spacer-lg { height: 48px; }
+    .spacer-xl { height: 72px; }
+
+    /* ====== Engagement Blocks ====== */
+    .engagement {
+      margin-bottom: 32px;
+    }
+
+    /* ====== CTA ====== */
+    .contact-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-weight: 600;
+      color: #ffa500;
+      text-decoration: none;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ====== Accent Shape ====== */
+    .shape.accent {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: rgba(255, 165, 0, 0.08);
+      top: 30%;
+      left: -100px;
+      border-radius: 50%;
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 768px) {
+      .page {
+        padding: 70px 0;
+      }
+
+      .page-title {
+        font-size: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.25rem;
+      }
+
+      .body-text {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SERVICES -->
+  <section id="services" class="page">
+    <div class="shape accent"></div>
+
+    <div class="container">
+
+      <h2 class="page-title">Services</h2>
+
+      <div class="spacer-xl"></div>
+
+      <!-- Where Judgment Breaks -->
+      <h3 class="section-title">Where Judgment Breaks</h3>
+
+      <p class="body-text">
+        Most AI failures are not errors.
+        They are judgments made implicitly and enforced at scale.
+      </p>
+
+      <p class="body-text">
+        These judgments rarely appear as decisions.
+        They show up as defaults — what gets optimized, what gets ignored,
+        and who absorbs the downside when the system is wrong.
+      </p>
+
+      <p class="body-text">
+        Once enforced at scale, these judgments become difficult to reverse
+        and impossible to fully trace.
+      </p>
+
+      <div class="spacer-lg"></div>
+
+      <!-- Why Cost Shows Up Late -->
+      <h3 class="section-title">Why Cost Shows Up Late</h3>
+
+      <p class="body-text">
+        The largest costs in AI initiatives rarely appear at the start.
+        They surface later, after systems are deployed and assumptions harden.
+      </p>
+
+      <p class="body-text">
+        Cost shows up as rework after deployment,
+        delayed accountability,
+        regulatory or reputational exposure,
+        and decisions that become expensive to unwind.
+      </p>
+
+      <p class="body-text emphasis">
+        In complex systems, the most valuable outcome
+        is often the decision not taken.
+      </p>
+
+      <div class="spacer-lg"></div>
+
+      <!-- How We Engage -->
+      <h3 class="section-title">How We Engage</h3>
+
+      <p class="body-text">
+        The work above shows up in different forms,
+        depending on context, seniority, and consequence.
+      </p>
+
+      <p class="body-text">
+        Engagements may be conducted
+        <strong>online</strong>, <strong>face-to-face</strong>, or in
+        <strong>closed-room settings</strong>,
+        based on what the situation demands.
+      </p>
+
+      <div class="spacer-md"></div>
+
+      <div class="engagement">
+        <div class="engagement-title">Advisory & Consulting</div>
+        <p class="body-text">
+          Decision-focused consulting engagements with senior leaders and leadership teams.
+          Typically time-bound, scoped around specific judgments,
+          and conducted either online or in person.
+        </p>
+      </div>
+
+      <div class="engagement">
+        <div class="engagement-title">Mentoring & Executive Coaching</div>
+        <p class="body-text">
+          One-on-one or small-group mentoring and coaching for leaders
+          operating under uncertainty, complexity, and time pressure.
+          Delivered online or face-to-face.
+        </p>
+      </div>
+
+      <div class="engagement">
+        <div class="engagement-title">Leadership Training, Workshops & Industry Sessions</div>
+        <p class="body-text">
+          Structured training programs and workshops for leadership teams,
+          boards, and senior practitioners.
+          Delivered virtually or in person, often in closed-room formats.
+        </p>
+      </div>
+
+      <div class="engagement">
+        <div class="engagement-title">Masterclasses & Deep Learning Sessions</div>
+        <p class="body-text">
+          Invite-only masterclasses for experienced professionals.
+          Not introductory and not technical.
+          Focused on judgment, consequence, and second-order effects.
+        </p>
+      </div>
+
+      <div class="spacer-lg"></div>
+
+      <!-- Where We Do Not Engage -->
+      <h3 class="section-title">Where We Do Not Engage</h3>
+
+      <p class="body-text">
+        This work is not implementation support,
+        tool selection,
+        or experimentation without ownership.
+      </p>
+
+      <p class="body-text emphasis">
+        We work upstream of all three.
+      </p>
+
+      <div class="spacer-xl"></div>
+
+      <!-- CTA -->
+      <p class="body-text">
+        If this way of thinking resonates,
+        we can discuss whether the work makes sense.
+      </p>
+
+      <a class="contact-link" onclick="showPage('contact')">Contact →</a>
+     
+
+    </div>
+  </section>
+
+<!-- INSIGHTS -->
+<div id="insights" class="page">
+  <div class="shape teal"></div>
+
+  <div class="container">
+    <h2>Insights</h2>
+
+    <p class="intro">
+      These are not opinions or trends.
+      They are patterns observed where intelligence, scale,
+      and irreversible decisions intersect.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>The Illusion of Simplicity</h3>
+        <p>
+          Intelligence rarely fails loudly.
+          It fails quietly - when complexity is hidden behind clean interfaces
+          and unresolved decisions are treated as implementation details.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Quick Wins Don’t Compound</h3>
+        <p>
+          Speed without judgment scales confusion.
+          What moves fast in isolation often creates drag, cost,
+          and exposure once systems operate at scale.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>After Deployment</h3>
+        <p>
+          Most learning begins only after systems are live.
+          By then, assumptions have hardened
+          and reversibility is already constrained.
+        </p>
+      </div>
+
+    </div>
+
+    <p class="closing">
+      <br>If these patterns resonate, they point to decisions that need redesign - not optimization.
+    </p>
+
+  </div>
+</div>
+
+<!-- ABOUT PAGE -->
+<section id="about" class="page">
+  <div class="container" style="max-width:900px;">
+
+    <h1 style="
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 600;
+      margin-bottom: 36px;
+    ">
+      About
+    </h1>
+
+    <p style="
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 22px;
+      color: #d6d6d6;
+      max-width: 760px;
+    ">
+      Applying Intelligence is an independent practice focused on how decisions
+      behave once intelligence operates at scale. AI is changing business. But are we changing the way we think, decide and create value.
+    </p>
+
+    <p style="
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 22px;
+      color: #d6d6d6;
+      max-width: 760px;
+    ">
+      Applying Intelligence explores what happens when AI becomes part of real businesses, real decisions and real lives.
+    </p>
+
+    <p style="
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 34px;
+      color: #d6d6d6;
+      max-width: 760px;
+    ">
+      We look beyond models, algorithms and tools to examine what truly matters: AI strategy, business value, leadership, technology, data and human judgment.
+    </p>
+
+    <!-- Structural triad -->
+    <div style="margin: 18px 0 34px;">
+      <div style="font-size:1.05rem; line-height:1.9; color:#e6e6e6;">
+        Are we solving the right problems? Are AI investments delivering returns? Are we making better decisions, or simply making them faster?<br><br>
+      </div>
+      <div style="font-size:1.05rem; line-height:1.9; color:#e6e6e6;">
+        No hype. No technology worship. No trend-chasing. Just independent perspectives, challenging questions and clear thinking. <br><br>
+      </div>
+      <div style="font-size:1.05rem; line-height:1.9; color:#e6e6e6;">
+        For CEOs, founders, board members, business leaders, technology executives, consultants, investors and professionals shaping the future. <br>
+      </div>
+    </div>
+
+    <p style="
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 22px;
+      color: #d6d6d6;
+      max-width: 760px;
+    ">
+      Adopting AI is easy. Making it matter is the real challenge.
+    </p>
+
+    <p style="
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 48px;
+      color: #d6d6d6;
+      max-width: 760px;
+    ">
+      Applying Intelligence works at the boundary where accountability, judgment,
+      and scale intersect.
+    </p>
+
+    <!-- Quiet CTA -->
+    <a href="#contact" class="contact-link" onclick="showPage('contact')" style="display: inline-block; font-size: 1rem; font-weight: 500; color: #ff9800; text-decoration: none; cursor: pointer;"> Continue the conversation →
+    </a>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+  <div class="shape accent" style="width:200px;height:200px;top:25%;right:-90px;"></div>
+  <div class="container">
+    <h2 class="animate">Contact</h2>
+    <div class="contact-box animate delay-1">
+      <p>If these ideas resonate and the questions feel consequential, thoughtful outreach is welcome.</p>
+      <p class="contact-email">
+        <a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 Applying Intelligence · Make Intelligence Matter
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    if (a.textContent.toLowerCase() === id) a.classList.add('active');
+  });
+
+  if (mobileMenu.style.display === 'flex') toggleMenu();
+}
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+function toggleMenu() {
+  hamburger.classList.toggle('active');
+  mobileMenu.style.display = mobileMenu.style.display === 'flex' ? 'none' : 'flex';
+}
+</script>
+
+</body>
+</html>
