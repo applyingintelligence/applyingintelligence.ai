@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://applyingintelligence.ai/sitemap.xml
