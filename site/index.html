@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- Typefaces under the SIL Open Font License 1.1, https://openfontlicense.org
+Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+--><meta charset="utf-8">
+<title>Applying Intelligence</title>
+<meta name="claude:search" content="Website of Applying Intelligence, an AI advisory practice led by Manjunatha Gummaraju. A scroll-driven 3D story in two chapters, Judgement and Consequence, puts the visitor in charge of an AI decision that reaches a bakery. Also a three-question guide for deciding what AI may decide, essays and printable discussion tools under Ground Truth, how the advisory work begins, and the founder’s story, video and recommendations. An interactive company website.">
+<link rel="icon" type="image/png" href="mark.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;font-style:normal;font-display:swap;src:url(inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Lora;font-weight:400;font-style:normal;font-display:swap;src:url(lora-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Lora;font-weight:500;font-style:normal;font-display:swap;src:url(lora-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Lora;font-weight:400;font-style:italic;font-display:swap;src:url(lora-latin-400-italic.woff2) format('woff2')}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1a2340;color:#fff;color-scheme:dark;font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#stage{position:fixed;inset:0;height:100vh;height:100lvh;background:linear-gradient(#5d6fa8,#f0a98c 62%,#3a3c5c)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0a102299,transparent 17%,transparent 40%,#0a1022d9)}
+header,#cap,#foot{padding-inline:max(18px,4vw)}
+header{position:fixed;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:0 28px;padding-block:9px;text-shadow:0 1px 10px #0a1022aa}
+header .home{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:600;text-decoration:none;min-height:44px;white-space:nowrap}
+header img{width:56px;height:56px;flex:none}
+nav{display:flex;gap:0 24px}nav a,.begin{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;white-space:nowrap}
+nav a:hover,.begin:hover{text-decoration:underline;text-underline-offset:6px}.begin{font-weight:600}
+#track{position:relative}
+#cap{position:fixed;z-index:2;left:0;right:0;bottom:max(74px,9vh);transition:opacity .35s}
+#cap h1,#cap h2{font:400 clamp(27px,3.7vw,52px)/1.18 Lora,Georgia,serif;max-width:23ch;text-wrap:balance;text-shadow:0 2px 24px #0a1022b0}
+#cap:focus{outline:none}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pick button{min-height:56px;padding:10px 24px;border:0;border-radius:28px;background:#fff;color:#141b33;font-weight:600;transition:background .2s}
+.pick button:hover{background:#ffd48a}
+#foot{position:fixed;z-index:2;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;font-size:15px}
+#foot button{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+#clock{font:400 21px/1 Lora,Georgia,serif;font-variant-numeric:tabular-nums}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:10px 26px;border:0;border-radius:28px;background:#fff;color:#141b33;font-weight:600;text-decoration:none;margin-top:22px}.go:hover{background:#ffd48a}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#veil{position:fixed;inset:0;z-index:5;background:#0a1232;opacity:0;pointer-events:none;transition:opacity .45s}#veil.on{opacity:1;pointer-events:auto}
+#cap .who{font-weight:600;font-size:18px;margin-top:16px;text-shadow:0 1px 12px #0a1022}#cap .saw,#cap .note{font-size:16px;max-width:58ch;color:#e3e8f6;margin-top:6px;text-shadow:0 1px 12px #0a1022}
+#cap .note{margin-top:16px;font-size:15px}
+#cap.wide h2{max-width:33ch}#cap.quote h2{max-width:21ch;font-size:clamp(25px,2.9vw,42px)}
+.pick .seen{background:#ffffffc4}.pick .line{background:#0a123299;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.pick .line:hover{background:#fff;color:#141b33}
+#who{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}#who input{flex:0 1 300px;min-height:56px;border:0;border-radius:6px;padding:8px 18px;background:#fffaf0;color:#1d2745;font:400 24px Lora,Georgia,serif}#who input::placeholder{color:#6a7086}
+.sheet{position:absolute;z-index:2;left:0;right:0;background:#fff;color:#162022;color-scheme:light;display:none}
+.sheet .in{max-width:1080px;margin:auto;padding:clamp(56px,9vw,120px) max(18px,4vw);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:40px clamp(32px,7vw,100px)}
+.sheet h2{font:400 clamp(34px,4.6vw,56px)/1.1 Lora,Georgia,serif;grid-column:1/-1;max-width:16ch;text-wrap:balance}
+.sheet article{font:400 20px/1.62 Lora,Georgia,serif}.sheet article p+p{margin-top:1.05em}.sheet blockquote{margin:1.4em 0;padding:0;font-size:clamp(23px,2.6vw,29px);line-height:1.42;color:#114237}
+.sheet aside{font-size:15px;line-height:1.55;align-self:end;color:#3c494c}.sheet aside p+p{margin-top:12px}.sheet h3{font:600 15px/1.4 Inter,sans-serif;margin:0 0 8px;color:#162022}
+.sheet a{text-underline-offset:4px}.sheet :focus-visible{outline-color:#0077b3}
+.next{background:#114237;color:#fff}.next .in{grid-template-columns:minmax(0,1fr);gap:0;padding-block:clamp(48px,7vw,90px)}.next p{max-width:56ch;margin-top:16px}.next .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px}.next .row a:last-child{margin-top:22px;min-height:44px;display:inline-flex;align-items:center}.sheet .next :focus-visible{outline-color:#fff}
+@media(max-width:760px){.sheet .in{grid-template-columns:minmax(0,1fr)}.sheet article{font-size:18px}}
+@media(max-width:480px){.pick button{padding:10px 18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.sheet h2:focus{outline:none}
+.done header{background:#fff;color:#162022;text-shadow:none;border-bottom:1px solid #d5dddf}.done header :focus-visible{outline-color:#0077b3}
+#foot button{border:1px solid #ffffffb0;border-radius:24px;background:#0a123280;padding:0 20px;text-decoration:none;font-weight:500;touch-action:manipulation}#foot button:hover{background:#fff;color:#141b33}#foot.off{visibility:hidden}#foot.off *{visibility:hidden!important}
+#end .in{display:block}#end .in>h2{max-width:none;font-size:clamp(36px,5.4vw,68px)}.lead{font:400 clamp(20px,2.1vw,25px)/1.45 Lora,Georgia,serif;max-width:40ch;margin-top:22px;color:#3c494c}
+#end dl{margin:clamp(40px,6vw,76px) 0 0;border-bottom:1px solid #cdd6d9}#end dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:6px 32px;padding:26px 0;border-top:1px solid #cdd6d9;align-items:baseline}
+#end dt{font:400 27px/1.2 Lora,Georgia,serif;color:#114237}#end dd{margin:0;max-width:52ch}.act{display:grid;justify-items:start;gap:2px;font-size:15px;font-weight:500}.act a{color:#00699e;padding:6px 0}
+.fine{max-width:80ch;font-size:14px;color:#56646a;margin-top:22px}.fine button{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){#end dl div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1140px){.sheet>.in:first-child,:is(#princ,#coun,#trut) .top{padding-top:108px}}
+.sheet .meet{background:#0a1232;color:#fff;color-scheme:dark}.sheet .meet .in{max-width:1240px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:32px clamp(28px,5vw,72px)}
+.sheet .meet h2{max-width:11ch;grid-column:auto;font-size:clamp(34px,4.2vw,54px)}.say p{color:#d5dcee;max-width:40ch}.say .nm{font-weight:600;font-size:18px;color:#fff;margin:26px 0 4px}
+.film{position:relative;aspect-ratio:832/464;max-width:760px;width:100%;background:#000}.film video{width:100%;height:100%;display:block;object-fit:cover}
+.playb{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:10px;min-height:60px;padding:0 24px 0 18px;border:0;border-radius:30px;background:#fff;color:#141b33;font-weight:600;font-variant-numeric:tabular-nums}.playb:hover{background:#ffd48a}.playb[hidden]{display:none}.playb::before{content:"";position:absolute}
+.sheet .meet :focus-visible{outline-color:#fff}
+@media(max-width:860px){.sheet .meet .in{grid-template-columns:minmax(0,1fr)}.sheet .meet h2{max-width:none}}
+@media(max-width:560px){.playb{left:10px;bottom:10px;min-height:44px;padding:0 16px 0 10px;font-size:15px;gap:6px}.playb svg{width:22px}}
+.next .row a:not(.go){margin-top:22px;min-height:44px;display:inline-flex;align-items:center}
+:is(#princ,#coun,#trut) :is(.hold,.top){max-width:1080px}.hold{max-width:1160px;margin:auto;padding-inline:max(18px,4vw)}:is(#princ,#coun,#trut) .top{display:block;padding-block:clamp(116px,11vw,190px) 0}:is(#princ,#coun,#trut) .top h2{max-width:none;font-size:clamp(38px,6vw,78px)}:is(#princ,#coun,#trut) .top .lead{max-width:46ch}
+:is(#princ,#coun,#trut) h3{font:400 clamp(25px,3vw,38px)/1.2 Lora,Georgia,serif}
+.tool{padding-top:clamp(36px,5vw,64px)}:is(#princ,#coun,#trut) .ask{font-weight:600;font-size:18px}:is(#ptabs,#whos){display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 26px}
+:is(#ptabs,#whos) button{min-height:48px;padding:8px 20px;border:1px solid #8fa3a6;border-radius:24px;background:#fff;color:#162022;font-weight:500}:is(#ptabs,#whos) button:hover{border-color:#114237}:is(#ptabs,#whos) [aria-pressed=true]{background:#114237;border-color:#114237;color:#fff}
+.view{background:#4b4e5c}#street{display:block;width:100%;height:auto;background:#4b4e5c}.scroll{overflow-x:auto}#ltr{transition:transform 1s cubic-bezier(.5,0,.2,1)}#leaf{transition:transform .8s .5s}
+#rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#0a1232;color:#aeb9d6;text-align:center;font-size:16px;font-weight:500}#rail li{padding:14px 6px}#rail .on{background:#ffd48a;color:#141b33;font-weight:600}
+.dl{display:block;font-weight:600;margin-top:clamp(32px,4vw,52px)}#dec{width:100%;border:0;border-bottom:2px solid #114237;padding:8px 0 10px;background:none;color:#114237;font:400 clamp(25px,3.6vw,44px)/1.25 Lora,Georgia,serif;border-radius:0}#dec::placeholder{color:#6b7c80}#dec:focus{outline:none;border-color:#0077b3;box-shadow:0 2px 0 #0077b3}.priv{font-size:14px;color:#56646a;margin-top:8px}
+#qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin-top:36px}#qs fieldset{border:0;margin:0;padding:0}#qs legend{padding:0;margin-bottom:14px;min-height:88px}#qs legend b{display:block;font:400 26px/1.2 Lora,Georgia,serif;color:#114237}#qs legend span{display:block;margin-top:6px}
+#qs label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #cdd6d9;cursor:pointer;min-height:48px;line-height:1.4;font-size:16px}#qs input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid #6b7c80;border-radius:50%;background:#fff}#qs input:checked{border:7px solid #114237}#qs label:has(:checked){font-weight:600}
+#res{background:#e9f0ee;margin-top:clamp(36px,5vw,60px);padding-block:clamp(36px,5vw,64px);border-top:6px solid #114237}#res.stop{background:#fdeee6;border-color:#c2492f}#princ #rh{font-size:clamp(31px,4.8vw,60px);line-height:1.1;color:#114237}#res.stop #rh{color:#8d2c17}#rw{font-size:19px;font-weight:600;margin-top:16px;max-width:60ch}#rw:empty{display:none}#rd{font-size:18px;margin-top:8px;max-width:60ch}#pcopy{background:#114237;color:#fff}#pcopy:hover{background:#0a2c24}#pcopy[hidden]{display:none}
+.open{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px clamp(28px,5vw,72px);padding-block:clamp(56px,8vw,104px);align-items:center}.open p{margin-top:14px;max-width:50ch}
+.rule{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}.rule caption{text-align:left;font-weight:600;font-size:16px;padding-bottom:12px}.rule th{text-align:left;font-weight:500;padding:10px 10px 10px 0;vertical-align:bottom}.rule thead th{padding-left:12px}.rule tbody th{width:27%;vertical-align:middle}.rule tbody td{border:2px solid #fff;padding:18px 12px;font-weight:600}.l0{background:#dbe9f3;color:#143f5c}.l1{background:#ffe5b8;color:#5b3c00}.l2{background:#f3cfc4;color:#74210f}.rule td.on{outline:3px solid #162022;outline-offset:-3px}
+#princ .close{padding-block:clamp(64px,9vw,120px)}#princ .close h2{max-width:20ch;font-size:clamp(32px,4.6vw,58px)}#princ .close p{font:400 clamp(20px,2.2vw,27px)/1.45 Lora,Georgia,serif;color:#d5dcee;max-width:44ch;margin-top:22px}
+@media(max-width:860px){#qs,.open{grid-template-columns:minmax(0,1fr)}#qs{gap:28px}#qs legend{min-height:0}}
+@media(max-width:699px){.view{position:sticky;top:var(--hd);z-index:1}#rail{font-size:14px}#rail li{padding:10px 4px}.rule{font-size:13px;table-layout:fixed}.rule tbody td{padding:12px 3px 12px 5px;letter-spacing:-.01em}#dec{font-size:22px}.rule thead th{padding-left:6px}.rule tbody th{padding-right:6px}}
+:root{--hd:78px}
+#burger{display:none}nav small,nav .inmenu{display:none}
+html.menu{overflow:hidden}
+@media(max-width:1140px){
+:root{--hd:68px}header{height:68px;padding-block:0;gap:0 14px}
+.sheet>.in:first-child,:is(#princ,#coun,#trut) .top{padding-top:108px}
+#burger{display:block;position:relative;flex:none;width:48px;height:48px;margin-right:-10px;padding:0;border:0;background:none;color:inherit}
+#burger i{position:absolute;left:11px;width:26px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .28s,opacity .18s}
+#burger i:nth-child(1){top:15px}#burger i:nth-child(2){top:23px}#burger i:nth-child(3){top:31px}
+.menu #burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}.menu #burger i:nth-child(2){opacity:0}.menu #burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+nav{position:fixed;inset:0;z-index:-1;display:flex;flex-direction:column;align-items:stretch;justify-content:safe center;gap:0;padding:80px max(18px,6vw) 32px;background:#0a1232;color:#fff;text-shadow:none;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.menu nav{opacity:1;visibility:visible;transition:opacity .25s}
+nav a:not(.go){display:block;padding:clamp(9px,1.7vh,18px) 0;border-bottom:1px solid #ffffff30;font:400 clamp(27px,4.6vh,42px)/1.15 Lora,Georgia,serif;white-space:normal}nav a:not(.go):hover{text-decoration:none;color:#ffd48a}
+nav small{display:block;font:400 16px/1.4 Inter,sans-serif;color:#c3cde6;margin-top:3px}nav a[aria-current]{text-decoration:none;color:#ffd48a}
+nav .inmenu{display:inline-flex;align-self:flex-start;flex:none;color:#141b33;margin-top:26px;font-size:17px}
+.menu header,.done.menu header,html.menu .done header{color:#fff;background:none;border-color:transparent}html.menu header :focus-visible{outline-color:#fff}}
+@media(max-width:560px){header .begin{display:none}}
+.home span{line-height:1.2}.home small{display:block;font:400 13px/1.3 Lora,Georgia,serif;margin-top:3px;opacity:.92;letter-spacing:.005em}
+#room{display:block;width:100%;height:auto;background:#5b352b}.drop{animation:drop .5s cubic-bezier(.3,1.3,.5,1)}@keyframes drop{from{transform:translateY(-46px);opacity:0}}
+.talk{background:#0a1232;color:#fff;color-scheme:dark;padding-block:clamp(40px,6vw,80px)}.talk :focus-visible{outline-color:#fff!important}
+#cm{font-size:19px;color:#ffd48a;font-weight:500}#coun .talk h3{font:600 16px/1.4 Inter,sans-serif;color:#b9c5e2;margin:30px 0 8px}#cq{font:400 clamp(28px,4.3vw,54px)/1.16 Lora,Georgia,serif;max-width:24ch;text-wrap:balance;min-height:2.32em}#cg{font:400 clamp(20px,2.1vw,26px)/1.4 Lora,Georgia,serif;max-width:44ch;min-height:2.8em}
+.vows{padding-block:clamp(60px,9vw,116px)}.vows dl{margin:clamp(28px,4vw,52px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,6vw,84px)}.vows dl div{border-top:1px solid #b9c8c6;padding:24px 0 34px}.vows dt{font:400 clamp(24px,2.6vw,33px)/1.2 Lora,Georgia,serif;color:#114237}.vows dd{margin:10px 0 0;max-width:42ch}
+@media(max-width:760px){.vows dl{grid-template-columns:minmax(0,1fr)}#whos button{padding:6px 15px;font-size:15px;min-height:44px}}
+
+.guide{font:400 18px/1.5 Lora,Georgia,serif;max-width:56ch;margin-top:30px;color:#3c494c}
+#look{position:relative;--v:.5;--x:calc(26px + (100% - 52px)*var(--v));background:#4b4e5c;user-select:none;-webkit-user-select:none}#look>svg{display:block;width:100%;height:auto}#gd{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#gl{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}#gh{position:absolute;left:var(--x);top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff;color:#0a1232;display:grid;place-items:center;pointer-events:none;box-shadow:0 2px 12px #0a123266}
+#gx{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;touch-action:pan-y;outline:none}#gx::-webkit-slider-runnable-track{height:100%;background:none}#gx::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:100%;background:none;border:0}#gx::-moz-range-track{background:none}#gx::-moz-range-thumb{width:52px;height:100%;background:none;border:0}#gx:focus-visible+#gh{outline:4px solid #0077b3;outline-offset:3px}
+.saw2{background:#0a1232;color:#fff;padding-block:clamp(26px,3.4vw,44px)}.saw2 .hold{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(24px,6vw,84px)}#trut .saw2 h3{font:600 16px/1.4 Inter,sans-serif;color:#ffd48a;margin:0 0 6px}.saw2 p{font:400 clamp(19px,2.2vw,28px)/1.35 Lora,Georgia,serif}.saw2 .hold>div:last-child{text-align:right}
+.shelf{padding-block:clamp(60px,9vw,116px)}#trut .shelf h3{font:600 17px/1.4 Inter,sans-serif;color:#162022;margin:clamp(34px,4vw,54px) 0 12px}.shelf dl{margin:0;border-bottom:1px solid #cdd6d9}.shelf dl div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.5fr) minmax(0,.8fr);gap:8px 36px;padding:26px 0;border-top:1px solid #cdd6d9;align-items:start}.shelf dt{font:400 26px/1.22 Lora,Georgia,serif;color:#114237;text-wrap:balance}.shelf dd{margin:0;max-width:46ch}.shelf .act{margin-top:-4px}
+#trut .close{padding-block:clamp(60px,9vw,112px)}#trut .close h2{max-width:20ch;font-size:clamp(32px,4.4vw,54px)}.four{margin:clamp(26px,3.6vw,46px) 0 0;padding-left:1.3em;font:400 clamp(21px,2.3vw,29px)/1.4 Lora,Georgia,serif}.four li{padding:7px 0 7px 8px}.four li::marker{color:#ffd48a}
+#foun .meet{padding-top:var(--hd)}#foun .meet .bio{display:none}.say a{color:#ffd48a}
+.story{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:44px clamp(32px,7vw,100px);padding-block:clamp(56px,8vw,108px);align-items:start}.story p{font-size:19px;max-width:54ch}.story p+p{margin-top:1.1em}.story .big{font:400 clamp(25px,2.9vw,38px)/1.32 Lora,Georgia,serif;color:#114237;max-width:26ch;text-wrap:pretty}.story dl{margin:0;border-bottom:1px solid #cdd6d9}.story dl div{border-top:1px solid #cdd6d9;padding:16px 0}.story dt{font:400 25px/1.25 Lora,Georgia,serif;color:#114237}.story dd{margin:2px 0 0}
+.before{background:#e9f0ee;padding-block:clamp(56px,8vw,108px)}#foun .before h2,#foun .peers h2{max-width:20ch}.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,60px);margin-top:clamp(32px,4.4vw,58px)}figure{margin:0}.sheet .quotes blockquote{margin:0;font:400 20px/1.55 Lora,Georgia,serif;color:#162022;hanging-punctuation:first}.before .quotes{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.before figure:first-child{grid-row:span 2}.sheet .before figure:first-child blockquote{font-size:clamp(23px,2.5vw,32px);line-height:1.42;color:#114237}
+figcaption{margin-top:16px;font-size:15px;line-height:1.45}figcaption b{display:block;font-weight:600}.src{margin-top:clamp(32px,4vw,48px);font-size:15px}
+.peers{padding-block:clamp(56px,8vw,108px)}#foun .peers h3{font:600 17px/1.4 Inter,sans-serif;margin:clamp(48px,6vw,76px) 0 4px}.links{display:flex;flex-wrap:wrap;gap:0 32px}.links a{color:#00699e;min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+.paper .hold{max-width:860px;padding-block:calc(var(--hd) + 28px) 90px}.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-bottom:clamp(30px,5vw,58px)}.bar a{min-height:44px;display:inline-flex;align-items:center;color:#00699e;font-weight:500}.print{min-height:48px;padding:8px 22px;border:0;border-radius:24px;background:#114237;color:#fff;font-weight:600}.print:hover{background:#0a2c24}
+.paper h2{max-width:none;font-size:clamp(34px,4.8vw,54px)}.paper .lead{margin-top:16px}.paper h3{font:400 26px/1.25 Lora,Georgia,serif;color:#114237;margin:40px 0 8px}.paper p{max-width:66ch}.paper .hold>p+p{margin-top:.9em}.paper .sig{font-size:14px;color:#56646a;border-top:1px solid #cdd6d9;padding-top:16px;margin-top:40px!important}.paper .small{font-size:14px;color:#56646a}
+.fillin{margin:38px 0 0}.fillin div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding-top:20px;align-items:end}.fillin dt{font-weight:500}.fillin dd{margin:0;border-bottom:1.5px solid #6b7c80;height:30px}
+#t3{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,36px)}#t3 h3{margin:0 0 4px}#t3 ul{list-style:none;padding:0;margin:12px 0 0;font-size:16px;line-height:1.4}#t3 li li{padding:9px 0 9px 30px;border-top:1px solid #cdd6d9;position:relative}#t3 li li::before{content:"";position:absolute;left:2px;top:11px;width:15px;height:15px;border:1.5px solid #6b7c80;border-radius:50%}
+.paper .stopline{margin:34px 0!important;padding:16px 20px;background:#fdeee6;color:#74210f;font-weight:600;max-width:none}#l3{margin:28px 0 0}#l3 div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4px 16px;padding:10px 0;border-top:1px solid #cdd6d9}#l3 dt{font-weight:600}#l3 dd{margin:0}
+.steps{padding:0;margin:44px 0 0;list-style:none;counter-reset:s}.steps>li{counter-increment:s;padding:24px 0 24px 58px;border-top:1px solid #cdd6d9;position:relative}.steps>li::before{content:counter(s);position:absolute;left:4px;top:18px;font:400 36px/1.2 Lora,Georgia,serif;color:#114237}.steps h3{margin:0}.steps .mins{font-size:15px;color:#56646a;margin-bottom:10px}.steps ul{margin:10px 0 0;padding-left:20px}.steps li li{padding:4px 0}
+@media(max-width:860px){.shelf dl div,.quotes,.before .quotes,.story{grid-template-columns:minmax(0,1fr)}.before figure:first-child{grid-row:auto}}
+@media(max-width:640px){#t3{grid-template-columns:minmax(0,1fr)}.fillin div,#l3 div{grid-template-columns:minmax(0,1fr);gap:2px}.steps>li{padding-left:40px}.saw2 .hold{gap:16px 20px}}
+@page guide{margin:0}@media print{@page{margin:14mm}.paper{page:guide}html,body{background:#fff!important;font-size:11pt}#stage,#shade,header,#foot,#veil,#cap,.bar{display:none!important}#track{height:auto!important}.sheet{position:static!important}.paper>.hold{box-sizing:border-box;width:100%;padding:13mm 14mm!important;max-width:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}#tests>.hold{padding-block:9mm 7mm!important}#tests .sig{margin-top:8pt!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet>*{zoom:1!important}
+.paper h2{font-size:25pt}.paper .lead{font-size:13pt;margin-top:6pt;max-width:none}.paper h3{font-size:15pt;margin:14pt 0 3pt}.paper p{max-width:none}.fillin{margin-top:8pt}.fillin div{grid-template-columns:1fr 2fr;padding-top:7pt}#t3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16pt;gap:14pt}#t3 ul{font-size:10pt;margin-top:5pt}#t3 li li{padding:5pt 0 5pt 18pt}#t3 li li::before{width:9pt;height:9pt;top:6pt}.paper .stopline{margin:12pt 0!important;padding:8pt 12pt}.paper .rule{font-size:10pt}.paper .rule tbody td{padding:7pt 9pt}#l3{margin-top:10pt}#l3 div{padding:4pt 0;grid-template-columns:1fr 4fr}.guide{font-size:11pt;margin-top:10pt;max-width:none}.paper .sig{margin-top:12pt!important;padding-top:6pt;font-size:9pt}.paper .steps h3{margin:0}.steps{margin-top:14pt}.steps>li{padding:9pt 0 9pt 32pt;break-inside:avoid}.steps>li::before{font-size:20pt;top:6pt}.steps .mins{margin-bottom:3pt;font-size:10pt}.steps ul{margin-top:4pt}.steps li li{padding:1.5pt 0}}
+#trut .ask{margin-bottom:22px}.saw2 small{grid-column:1/-1;font-size:14px;color:#c3cde6}.paper .bar,.paper .sig{max-width:none}.paper>.hold p a{color:#00699e}#foun .hold{max-width:1080px}
+.watch{background:#0a1232;color:#fff;color-scheme:dark}.watch .hold{max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px clamp(32px,7vw,100px);align-items:center;padding-block:calc(var(--hd) + clamp(24px,3vw,44px)) clamp(32px,4vw,56px)}.sheet .watch h2{font-size:clamp(38px,5.6vw,74px);max-width:9ch}.watch .lead{color:#d5dcee;max-width:24ch}.watch .by{margin-top:26px;font-weight:600}.watch .back{margin-bottom:clamp(20px,4vw,52px)}.watch .back a{min-height:44px;display:inline-flex;align-items:center;color:#ffd48a}.watch :focus-visible{outline-color:#fff!important}.watch figcaption{color:#c3cde6;font-size:15px;margin-top:12px}
+.watch figcaption small{display:block;font-size:14px;margin-top:3px}#fplay{bottom:calc(17% + 8px)}.tall{position:relative;height:min(74vh,720px);min-height:420px;aspect-ratio:464/832;background:#000}.tall video{display:block;width:100%;height:100%;object-fit:contain}.tall .playb{min-height:52px;padding:0 20px 0 14px;left:16px;bottom:16px}
+#reck article h3{font:500 clamp(23px,2.4vw,29px)/1.25 Lora,Georgia,serif;color:#114237;margin:1.9em 0 .6em}#reck article h3+p{margin-top:0}#reck aside{align-self:start}#reck article a{color:#00699e}
+@media(max-width:760px){.watch .hold{grid-template-columns:minmax(0,1fr)}.watch .back{margin-bottom:12px}.tall{height:auto;min-height:0;width:min(100%,380px);margin:auto}.sheet .watch h2{max-width:none}.watch figcaption{text-align:center}}
+footer{background:#0a1232;color:#fff;color-scheme:dark}.sheet footer .hold{max-width:1080px;padding-block:clamp(44px,5.5vw,76px) 24px}.fb{display:flex;justify-content:space-between;align-items:center;gap:36px clamp(32px,7vw,110px)}.brand{display:flex;align-items:center;gap:18px;text-decoration:none;font:400 clamp(24px,2.3vw,30px)/1.2 Lora,Georgia,serif}.brand img{width:84px;height:84px;flex:none}.brand small{display:block;font-size:17px;color:#c3cde6;margin-top:4px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,max-content);grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:0 clamp(32px,4.5vw,68px)}footer li a{display:inline-flex;align-items:center;min-height:42px;text-decoration:none;font-size:16px}footer a:hover{text-decoration:underline;text-underline-offset:5px}
+.fc{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 32px;margin-top:clamp(32px,4vw,52px);padding-top:14px;border-top:1px solid #ffffff38;font-size:14px;color:#c3cde6}.sheet .fc p{max-width:none;margin:0;display:flex;flex-wrap:wrap;gap:0 28px}.fc span{align-self:center}.fc a{min-height:44px;display:inline-flex;align-items:center}.sheet footer :focus-visible{outline-color:#fff}
+@media(max-width:760px){.fb{flex-direction:column;align-items:flex-start}footer ul{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}footer li a{min-height:44px}.brand img{width:68px;height:68px}}
+@media print{footer{display:none!important}}
+/* phones on their side, and other low screens */
+@media(max-height:520px){
+:root{--hd:56px}header{height:56px;padding-block:0}header img{width:44px;height:44px}
+#cap{bottom:54px}#cap h1,#cap h2,#cap.quote h2{font-size:clamp(20px,6.4vh,28px);max-width:44ch}#cap .who{margin-top:8px;font-size:16px}#cap .saw,#cap .note{font-size:14px;margin-top:3px;max-width:76ch}
+.pick,#who{margin-top:10px;gap:8px}.pick button,#who input,.go{min-height:44px;padding-block:6px}#who .go{min-height:44px}#foot{padding-bottom:6px}
+.sheet>.in:first-child,:is(#princ,#coun,#trut) .top{padding-top:84px}.view{position:static!important}
+nav{justify-content:flex-start}}
+@media(max-height:520px) and (max-width:1140px){nav{padding-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-content:start}nav .inmenu{margin-top:14px;justify-self:start}}
+@media(max-width:374px) and (min-height:521px){#cap{bottom:66px}#cap.quote h2{font-size:19px;max-width:none}#cap .who{margin-top:8px;font-size:16px}#cap .saw{font-size:15px;margin-top:0}.quote .pick{margin-top:12px;gap:8px}.quote .pick button{min-height:44px;padding:6px 14px;font-size:15px}}
+@media(max-width:350px){header .home span{font-size:15px}}
+@media(max-height:520px) and (min-width:560px){.sheet .meet .in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding-block:28px;gap:24px}.sheet .meet h2{font-size:28px}.film{max-width:calc((100vh - 110px)*1.77)}.say p{font-size:15px}.say .nm{margin-top:10px}}
+/* televisions and very large monitors, read from further away */
+@media(min-width:2200px){#cap{bottom:96px}header,#cap,#foot,.sheet>*{zoom:1.35}:root{--hd:106px}}
+@media(min-width:3000px){header,#cap,#foot,.sheet>*{zoom:1.9}:root{--hd:150px}}
+</style></head><body>
+<div id="stage" role="img" aria-label="A city at sunrise, seen from a high office. The view travels through the city to a small bakery, then rises above it at night."></div><div id="shade"></div>
+<header><a class="home" href="#start"><img src="mark.png" alt=""><span>Applying Intelligence<small>Make Intelligence Matter.</small></span></a>
+<nav id="menu" aria-label="Main"><a href="#judgement">Judgement<small>Take the decision</small></a><a href="#consequence">Consequence<small>See who it reaches</small></a><a href="#principles">Principles<small>Test a decision of your own</small></a><a href="#ground-truth">Ground Truth<small>What is really happening to people</small></a><a href="#counsel">Counsel<small>What we deliver, and how it begins</small></a><a href="#founder">Founder<small>Meet Manjunatha Gummaraju</small></a><a class="go inmenu" href="#begin">Begin a Conversation</a></nav>
+<a class="begin" href="#begin">Begin a Conversation</a>
+<button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button></header><div id="veil"></div>
+<main id="track">
+<div id="cap" tabindex="-1" aria-live="polite"><h1>It is ten past six, and you run a bank.</h1></div>
+<section id="end" class="sheet" aria-label="Applying Intelligence">
+<div class="in"><h2 tabindex="-1">Make Intelligence Matter.</h2>
+<p class="lead">Applying Intelligence is for leaders facing decisions that AI can inform but cannot make.</p>
+<dl>
+<div><dt>Consequence</dt><dd>AI literacy teaches people how to use AI. Consequence literacy teaches them what is at stake when they do.</dd><dd class="act"><a href="#consequence">Meet Marta’s neighbours</a><a href="#essay">Read the essay</a></dd></div>
+<div id="p-principles"><dt>Principles</dt><dd>Before AI is given a decision, three tests: the consequence for the person, whether it can be undone, and who is accountable.</dd><dd class="act"><a href="#principles">Test a decision</a></dd></div>
+<div id="p-ground"><dt>Ground Truth</dt><dd>We start with what is really happening to people. Then we say what should change.</dd><dd class="act"><a href="#ground-truth">Look closer</a></dd></div>
+<div id="p-counsel"><dt>Counsel</dt><dd>Trust is what we deliver. The advice, the plan or the programme is how we get there.</dd><dd class="act"><a href="#counsel">Take a seat</a></dd></div>
+<div id="p-founder"><dt>Founder</dt><dd>Manjunatha Gummaraju, IIM Bangalore alumnus, with nearly 30 years’ experience and more than 2,400 professionals mentored.</dd><dd class="act"><a href="#founder">Meet Manjunatha</a><a href="https://www.linkedin.com/in/manjunathagummaraju">LinkedIn</a></dd></div>
+</dl>
+<p class="fine">Marta, her neighbours, the bank and its figures are fictional. Any resemblance to real people or businesses is unintended. <button id="again">Watch again and choose differently</button></p></div>
+<div class="next" id="begin"><div class="in"><h2>Which decision is on your desk?</h2><p>Bring it. We will begin with the person who receives it.</p><div class="row"><a class="go" href="mailto:contact@applyingintelligence.ai">Begin a Conversation</a><a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a></div></div></div>
+</section>
+<section id="essay" class="sheet" aria-label="Essay on consequence literacy">
+<div class="in"><h2 tabindex="-1">The decision was correct. That was the problem.</h2>
+<article>
+<p>The AI was not wrong about Marta. Her sales had fallen, and businesses with falling sales often fail. On the evidence it had, the recommendation was sound.</p>
+<p>It did not know about the road. More importantly, nobody had been asked to find out.</p>
+<p>Marta is invented. What happened in Michigan is not.</p>
+<p>In 2013, the state gave a computer system the job of finding unemployment fraud. Some 40,000 cases were settled by the computer alone, and the state later reversed 85 per cent of those fraud findings. By then, some people had already lost wages and tax refunds.</p>
+<p>The obvious answer is to put a person in the process. Michigan had done that too. Another 22,000 cases, raised by the computer, were passed to an investigator. The state later reversed 44 per cent of those fraud findings.</p>
+<p>In January 2024, a court gave final approval to a $20 million settlement for people affected.</p>
+<p>A lower figure, but hardly a safe one. Someone can look at a decision without asking the question that matters.</p>
+<p>We spend a great deal of time teaching people how to use AI: what to ask it, how to check its answers, where it makes mistakes. That is AI literacy, and it matters. But a person can have all of it and still approve 412 letters before breakfast.</p>
+<p>They also need the habit of asking what happens next.</p>
+<blockquote>Who receives this decision?<br>What would they tell us that the data does not?<br>If we are wrong, who pays?<br>Can it be undone?</blockquote>
+<p>This is consequence literacy. It begins where the AI’s answer ends.</p>
+</article>
+<aside><h3>About the Michigan case</h3><p>Source: <a href="https://www.michigan.gov/leo/News/2017/08/11/michigans-unemployment-agency-completes-review-of-fraud-determination-cases-comprehensive-changes-u">State of Michigan, Unemployment Insurance review, 11 August 2017</a>. Lost wages and tax refunds: <a href="https://www.insurancejournal.com/news/midwest/2017/08/14/461016.htm">Associated Press report in Insurance Journal, 14 August 2017</a>. Settlement: <a href="https://www.michigan.gov/ag/news/press-releases/2024/01/30/class-action-settlement-approved-by-court-of-claims">State of Michigan, 30 January 2024</a>.</p>
+<p>Figures are rounded and cover cases from October 2013 to August 2015 in which a fraud penalty was assessed and no appeal was sought. The state said that in most reversals, people had received benefits they were not entitled to but had not intended fraud.</p>
+<p>This was an automated system, not modern AI. The figures do not show that human review caused the lower rate.</p>
+<h3 style="margin-top:24px">About the phrase</h3><p>Others use “consequence literacy” too, in leadership, business education and ethics. This is what it means to us.</p>
+<h3 style="margin-top:24px">About the story</h3><p>Marta, her neighbours, the bank and its figures are fictional. Any resemblance to real people or businesses is unintended.</p></aside></div>
+<div class="meet" id="meet"><div class="in"><div class="film"><video id="fv" poster="founder.jpg" data-src="founder.mp4" playsinline preload="none" width="832" height="464" aria-label="Manjunatha Gummaraju speaks to camera about the human place in AI decisions"></video><button id="fplay" class="playb" aria-label="Play video, 1 minute 12 seconds"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>1:12</span></button></div>
+<div class="say"><h2>It was always about humans.</h2><p class="nm">Manjunatha Gummaraju</p><p class="bio">Founder, Applying Intelligence. An IIM Bangalore alumnus with nearly 30 years’ experience, who has mentored more than 2,400 professionals.</p><p class="bio"><a href="#founder">Read his story</a></p><p id="fmsg" role="status"></p></div></div></div>
+<div class="next"><div class="in"><h2>Which decision is on your desk?</h2><p>Bring it. We will begin with the person who receives it.</p><div class="row"><a class="go" href="mailto:contact@applyingintelligence.ai">Begin a Conversation</a><a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a><a href="#principles">Test it against three principles</a></div></div></div>
+</section>
+<section id="princ" class="sheet" aria-label="Principles">
+<div class="in top"><h2 tabindex="-1">Capability is not authority.</h2><p class="lead">An AI may be able to make a decision. Whether it should be allowed to is for people to settle first.</p></div>
+<div class="tool"><div class="hold"><p class="ask" id="pask">Suppose an AI could do both of these. Try each one, then test a decision of your own.</p><div id="ptabs" role="group" aria-labelledby="pask"></div></div>
+<div class="view"><svg id="street" role="img" aria-label="A street between an office tower, where the AI works, and a red front door, where the person lives. A letter moves closer to the door as the decision needs more human judgement."></svg><ol id="rail"></ol></div>
+<div class="hold"><label class="dl" for="dec">The decision</label><input id="dec" maxlength="90" autocomplete="off" placeholder="For example, approve a refund"><p class="priv">What you type stays on this page. It is not saved or sent.</p><div id="qs"></div></div>
+<div id="res"><div class="hold" aria-live="polite"><h3 id="rh"></h3><p id="rw"></p><p id="rd"></p><button class="go" id="pcopy" type="button">Copy this for your next meeting</button><p class="guide">This guide sharpens your judgement. It does not replace it. The decision, and the responsibility for it, remain yours.</p></div></div></div>
+<div class="hold open"><div class="scroll"><table id="rule" class="rule"></table></div><div><h3>Nothing is hidden</h3><p>This table is the whole guide. There is no score behind it. If nobody is clearly responsible, the answer is always to stop and name someone first.</p><p>It reflects the judgement of Applying Intelligence. Use it to start a discussion, and disagree with it where your own knowledge is better.</p></div></div>
+<div class="meet close"><div class="hold"><h2>An intelligent organisation is not the one that automates the most decisions.</h2><p>It is the one that knows which decisions to automate, which to question, and which people must remain accountable for.</p><a class="go" href="#founder">Hear it from the founder</a></div></div>
+<div class="next"><div class="in"><h2>Which decision is on your desk?</h2><p>Bring it. We will begin with the person who receives it.</p><div class="row"><a class="go" href="mailto:contact@applyingintelligence.ai">Begin a Conversation</a><a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a></div></div></div>
+</section>
+<section id="coun" class="sheet" aria-label="Counsel">
+<div class="in top"><h2 tabindex="-1">Trust is what we deliver.</h2><p class="lead">The advice, the plan or the programme is how we get there. What you should have at the end is a decision you can put your name to.</p></div>
+<div class="tool"><div class="hold"><p class="ask" id="cask">Take a seat. Who are you today?</p><div id="whos" role="group" aria-labelledby="cask"></div></div>
+<svg id="room" role="img" aria-label="Two chairs at a small table beside a window, with the city outside. An object on the table changes with the visitor's role."></svg>
+<div class="talk"><div class="hold" aria-live="polite"><p id="cm"></p><h3>We would begin by asking</h3><p id="cq"></p><h3>You would leave with</h3><p id="cg"></p><a class="go" id="cmail" href="mailto:contact@applyingintelligence.ai">Answer it by email</a></div></div></div>
+<div class="hold vows"><h2>How we earn it</h2><dl>
+<div><dt>You work with Manjunatha.</dt><dd>The person you meet is the person who does the work.</dd></div>
+<div><dt>We start with the person it reaches.</dt><dd>Before the technology, the budget or the plan, we ask who will live with the decision.</dd></div>
+<div><dt>We will tell you when the answer is no.</dt><dd>Even when it means you do not need AI, or do not need us.</dd></div>
+<div><dt>You can explain it.</dt><dd>If you cannot explain the decision in plain words to the person who receives it, our work is not finished.</dd></div></dl></div>
+<div class="next"><div class="in"><h2>It begins with one decision.</h2><p>Tell us what it is and who it will reach. We will tell you honestly whether we can help.</p><div class="row"><a class="go" href="mailto:contact@applyingintelligence.ai">Begin a Conversation</a><a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a><a href="#founder">Meet the founder first</a></div></div></div>
+</section>
+<section id="trut" class="sheet" aria-label="Ground Truth">
+<div class="in top"><h2 tabindex="-1">Ground Truth</h2><p class="lead">We start with what is really happening to people. Then we say what should change.</p></div>
+<div class="tool"><div class="hold"><p class="ask">Drag across the street to see what the AI missed.</p></div>
+<div id="look"><svg id="gr" role="img" aria-label="Marta’s bakery on its street. The road in front is dug up and closed."></svg><svg id="gd" role="img" aria-label="The same street as the AI saw it: an outline of the bakery with a falling sales line."></svg><i id="gl" aria-hidden="true"></i><input id="gx" type="range" min="0" max="100" value="50" aria-label="Move between what the AI saw and what was happening on the ground"><i id="gh" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+<div class="saw2"><div class="hold"><div><h3>What the AI saw</h3><p>Marta’s sales had fallen for two quarters.</p></div><div><h3>What was happening on the ground</h3><p>Her road had been closed for those six months.</p></div><small>Marta and her bakery are fictional.</small></div></div></div>
+<div class="hold shelf"><h2>Read it. Use it.</h2>
+<h3>Essays</h3><dl><div><dt>Education’s Reckoning</dt><dd>When AI makes knowledge cheap, what is a degree worth? For universities, employers, and the families who pay.</dd><dd class="act"><a href="#educations-reckoning">Read and watch</a></dd></div><div><dt>The decision was correct. That was the problem.</dt><dd>Why knowing how to use AI is not enough, and what consequence literacy adds.</dd><dd class="act"><a href="#essay">Read the essay</a></dd></div></dl>
+<h3>Blueprints</h3><dl><div><dt>Three tests before AI is given a decision</dt><dd>Consequence, reversibility and accountability, on a page you can print and take into the room.</dd><dd class="act"><a href="#three-tests">Open the page</a><a href="#principles">Try it on a decision</a></dd></div><div><dt>Marta’s letter: a discussion guide</dt><dd>For a board, a team or a classroom. It turns the film into a conversation about your own decisions.</dd><dd class="act"><a href="#discussion-guide">Open the guide</a></dd></div></dl></div>
+<div class="meet close"><div class="hold"><h2>Four questions we ask of anything we are told.</h2><ol class="four"><li>What are we being told?</li><li>What is really happening to people?</li><li>What should be done instead?</li><li>What would prove us wrong?</li></ol></div></div>
+<div class="next"><div class="in"><h2>What are you being told?</h2><p>Bring us the roadmap, the forecast or the proposal. We will start with the people it reaches.</p><div class="row"><a class="go" href="mailto:contact@applyingintelligence.ai">Begin a Conversation</a><a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a></div></div></div>
+</section>
+<section id="reck" class="sheet" aria-label="Education’s Reckoning">
+<div class="watch"><div class="hold"><div><p class="back"><a href="#ground-truth">Back to Ground Truth</a></p><h2 tabindex="-1">Education’s Reckoning</h2><p class="lead">When AI makes knowledge cheap, what is a degree worth?</p><p class="by">Manjunatha Gummaraju</p><p id="dmsg" role="status"></p></div>
+<figure><div class="tall"><video id="dv" poster="degree.jpg" data-src="degree.mp4" playsinline preload="none" width="464" height="832" aria-label="Manjunatha Gummaraju asks whether a degree is worth what parents sacrifice for it"></video><button class="playb" id="dplay" aria-label="Play video, 1 minute 11 seconds"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>1:11</span></button></div><figcaption>Is your degree worth your parents’ sacrifice?<small>The family scenes were made with AI.</small></figcaption></figure></div></div>
+<div class="in"><article>
+<p>Study hard. Get a degree. Find a good job. Build a secure life.</p>
+<p>Families believed this. They saved for it, borrowed for it and gave things up for it.</p>
+<p>A degree was never only about education. Employers could not test every young applicant, so they trusted universities to do it for them. The certificate said: this person knows something, and can finish what they start.</p>
+<h3>The promise was cracking before AI</h3>
+<p>It would be easy to blame AI. It would also be wrong.</p>
+<p>In India, unemployment among young graduates <a href="https://azimpremjiuniversity.edu.in/media/resources/SWI/SWI-2026/Executive-Summary_SWI2026-16-March.pdf">stayed between 35 and 40 per cent from 1983 to 2023</a>. Those who do find salaried work start on about twice what non-graduates earn. The degree still opens doors. It does not guarantee one.</p>
+<p>In the United States too, a degree still pays. But between 2022 and 2025 its advantage <a href="https://cepr.org/publications/dp22304">shrank to about its level of 2004</a>.</p>
+<p>AI did not break the promise. It has made it impossible to ignore.</p>
+<h3>Where will tomorrow’s experts come from?</h3>
+<p>Beginners used to be given routine work. They made mistakes, and slowly learned judgement. Now a machine can do much of that work.</p>
+<p>Stanford researchers studied payroll records for workers aged 22 to 25. In the jobs most exposed to AI, <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">employment is about 19 per cent below</a> where it would be had it kept pace with less exposed jobs. They see no widespread job losses across the economy, and do not claim to have proved that AI is the cause.</p>
+<p>But if we stop hiring beginners, who will become the expert?</p>
+<h3>We confused knowing with being capable</h3>
+<p>We are very good at measuring what students can reproduce. We are much less good at measuring whether they can find the right problem, challenge an assumption, or answer for a result.</p>
+<p>AI can recommend a treatment. It cannot answer for the patient. It can produce a design. It cannot answer for the collapse.</p>
+<blockquote>You can delegate the work.<br>You cannot delegate the consequences.</blockquote>
+<h3>What should change</h3>
+<p>Universities matter. They offer laboratories, research, teachers, and the company of other minds. But too many still certify completion. They should certify capability.</p>
+<p>Before any student graduates, give them a real problem they have not seen before. Let them use any AI they like. Ask them to make a decision, and to defend it before someone from outside the university who will live with the result.</p>
+<p>Then put that on the certificate.</p>
+<p>Employers have a part too: keep hiring beginners, and let them learn. And students must stop treating the degree as the destination.</p>
+<h3>What would prove us wrong?</h3>
+<p>If graduates tested this way did no better at work than those who were not, we would be wrong. We would like to see a university find out.</p>
+<h3>One question for every university</h3>
+<p>When a student leaves you, what can they do that they could not do before, and how do you know?</p>
+<p>Young people followed the instructions they were given. They should not pay for our failure to change them.</p>
+<p>The greatest failure of education would not be graduates who cannot compete with machines. It would be graduates who spent years learning to find answers, and were never taught how to think when the answers run out.</p>
+</article>
+<aside><h3>Check it for yourself</h3>
+<p><b>India.</b> <a href="https://azimpremjiuniversity.edu.in/media/resources/SWI/SWI-2026/Executive-Summary_SWI2026-16-March.pdf">State of Working India 2026, executive summary</a>, Azim Premji University. Unemployment rates cover 1983 to 2023.</p>
+<p><b>United States, pay.</b> <a href="https://cepr.org/publications/dp22304">The College Wage Premium in the Generative AI Era</a>, Azar, Giné and Sanz-Espín, CEPR discussion paper. Compares 2022 with 2025.</p>
+<p><b>United States, first jobs.</b> <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">Canaries in the Coal Mine?</a>, Stanford Digital Economy Lab, August 2026. The authors describe a pattern, not a proven cause.</p>
+<p>An earlier version of this essay <a href="https://www.linkedin.com/pulse/educations-reckoning-when-ai-makes-knowledge-cheap-what-gummaraju-4bsvf/">appeared on LinkedIn</a>.</p></aside></div>
+<div class="next"><div class="in"><h2>What can your graduates do?</h2><p>If you lead a university, a business school or a team that hires beginners, we would like to hear how you answer.</p><div class="row"><a class="go" href="mailto:contact@applyingintelligence.ai">Begin a Conversation</a><a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a></div></div></div>
+</section>
+<section id="tests" class="sheet paper" aria-label="Three tests before AI is given a decision">
+<div class="hold"><p class="bar"><a href="#ground-truth">Back to Ground Truth</a><button class="print" type="button">Print or save as PDF</button></p>
+<h2 tabindex="-1">Three tests before AI is given a decision</h2><p class="lead">Capability is not authority. Answer these before you decide what the AI may do.</p>
+<dl class="fillin"><div><dt>The decision</dt><dd></dd></div><div><dt>The person who receives it</dt><dd></dd></div><div><dt>The person responsible for it</dt><dd></dd></div></dl>
+<ol id="t3"></ol>
+<p class="stopline">If nobody is clearly named as responsible, stop. Do not hand the decision over until someone is.</p>
+<div class="scroll"><table id="rule2" class="rule"></table></div><dl id="l3"></dl>
+<p class="guide">This guide sharpens your judgement. It does not replace it. The decision, and the responsibility for it, remain yours.</p><p class="sig">Applying Intelligence. Make Intelligence Matter. applyingintelligence.ai</p></div>
+</section>
+<section id="guide" class="sheet paper" aria-label="Marta’s letter: a discussion guide">
+<div class="hold"><p class="bar"><a href="#ground-truth">Back to Ground Truth</a><button class="print" type="button">Print or save as PDF</button></p>
+<h2 tabindex="-1">Marta’s letter</h2><p class="lead">A discussion guide for boards, teams and classrooms. Allow about 45 minutes.</p>
+<h3>The story</h3><p>You run a bank. Overnight, your AI has read the accounts of 11,000 small businesses. It recommends ending credit for 412 of them. Its record is better than your team’s.</p><p>One of the 412 is Marta, who has baked on the same square for nineteen years. Her sales have fallen for two quarters. The AI saw that. It did not see that her road was closed for those six months. It reopened last week.</p>
+<p>If you can, go through <a href="#judgement">the film</a> together first, and make the choices as a group.</p>
+<ol class="steps">
+<li><h3>Decide</h3><p class="mins">10 minutes</p><p>Before anyone speaks, each person writes down one answer: approve the list, or hold it. Then compare.</p><ul><li>What did you rely on?</li><li>What did you want to know, and did you ask for it?</li></ul></li>
+<li><h3>See who it reaches</h3><p class="mins">10 minutes</p><p>Read out what the AI did not see.</p><ul><li>Does it change your answer about Marta?</li><li>Does it change your answer about the other 411?</li><li>What might they tell you that the data does not?</li></ul></li>
+<li><h3>Say who should look</h3><p class="mins">15 minutes</p><p>Split into three groups. Each defends one position, including what it costs and who pays.</p><ul><li><b>No one checks.</b> Every letter is out by nine. You hear about the closed roads later.</li><li><b>A person checks the close calls.</b> You must say what counts as close, and answer for it when you are wrong.</li><li><b>A person reads all 412.</b> It takes eleven weeks. Some of them needed an answer in two.</li></ul></li>
+<li><h3>Bring it home</h3><p class="mins">10 minutes</p><p>Choose one decision in your own organisation that AI makes, or soon will.</p><ul><li>Who receives it?</li><li>If we are wrong, who pays, and can it be undone?</li><li>Who is responsible for it, by name?</li></ul></li></ol>
+<h3>For the person leading</h3><p>There is no hidden right answer. Each position has a cost, and the discussion is about who should carry it. If the room agrees quickly, ask this: suppose the AI is right more often than any person here. Does that settle it?</p>
+<p class="small">Marta, the bank and its figures are fictional.</p><p class="sig">Applying Intelligence. Make Intelligence Matter. applyingintelligence.ai</p></div>
+</section>
+<section id="priv" class="sheet paper" aria-label="Privacy">
+<div class="hold"><h2 tabindex="-1">Your privacy</h2><p class="lead">This site is run by Manjunatha Gummaraju, under the name Applying Intelligence.</p>
+<h3>What this site collects</h3><p>This site does not use cookies, advertising or visitor tracking. Names and decisions you type into the film or the Principles tool stay in your browser. They are not saved or sent to us.</p>
+<p>The company that hosts this site may keep basic technical records, such as your internet address, to keep it secure.</p>
+<h3>If you email us</h3><p>We use your name, your address and what you write only to reply to you, and to work with you if you ask us to. We do not sell your details or add you to a mailing list.</p>
+<h3>Links</h3><p>Links to LinkedIn, YouTube and our sources lead to sites with their own policies.</p>
+<h3>Your say</h3><p>To see, correct or delete what we hold about you, or to raise a concern, write to <a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a>.</p>
+<p class="sig">Manjunatha Gummaraju, Bengaluru, India. Last updated 31 December 2026.</p></div></section>
+<section id="terms" class="sheet paper" aria-label="Terms">
+<div class="hold"><h2 tabindex="-1">Using this site</h2><p class="lead">This site is run by Manjunatha Gummaraju, under the name Applying Intelligence.</p>
+<h3>What this is</h3><p>Ideas, stories and tools to help you think about decisions. They are general, and they do not take the place of advice about your own situation.</p>
+<h3>Your decisions</h3><p>What you decide, and the responsibility for it, remain yours. We are not liable for loss that comes from relying on this site alone, as far as the law allows.</p>
+<h3>Stories and facts</h3><p>Marta, her neighbours and the bank are fictional. Real cases and figures are linked to their sources. Opinions are our own. If you find an error, or something here concerns you, write to <a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a> and we will look into it and correct what is wrong.</p>
+<h3>Recommendations</h3><p>The recommendations on the Founder page come from people who have worked with or been mentored by Manjunatha Gummaraju, or know his work. Some are shortened. If one is yours and you would like it changed or removed, tell us and we will do it.</p>
+<h3>Our work</h3><p>The text, film, tools and design belong to Manjunatha Gummaraju. You may share links, quote short passages with credit, and print the guides for your own team or classroom. Please ask before republishing or selling anything.</p>
+<p>This site uses the Lora and Inter typefaces (SIL Open Font License) and three.js (MIT License), which belong to their own authors.</p>
+<h3>How this site was made</h3><p>This site was made with the help of AI.</p>
+<h3>Working with us</h3><p>Nothing here creates a client relationship. That begins only when we both agree in writing.</p>
+<h3>Law</h3><p>Indian law applies to the use of this site.</p>
+<p class="sig">Manjunatha Gummaraju, Bengaluru, India. Last updated 31 December 2026.</p></div></section>
+<section id="foun" class="sheet" aria-label="Founder">
+<div class="hold story"><div><p class="big">For nearly three decades I have worked where technology meets business, across data, analytics, AI and strategy.</p>
+<p>That work has shown me how organisations decide, where technology helps, where it adds risk, and why a sound solution can still fail the business.</p>
+<p>I founded Applying Intelligence to help people make better decisions about AI, starting with the person those decisions reach.</p></div>
+<dl><div><dt>Nearly 30 years</dt><dd>of professional experience</dd></div><div><dt>More than 10 years</dt><dd>of mentoring, consulting and training</dd></div><div><dt>More than 2,400</dt><dd>professionals mentored</dd></div><div><dt>IIM Bangalore</dt><dd>alumnus</dd></div></dl></div>
+<div class="before"><div class="hold"><h2>Before the work was about AI, it was about people.</h2><div class="quotes"><figure><blockquote>“He is approachable, people oriented and helps team members solve issues and solve them the right way with an open mind without losing focus on the business objectives. He is a manager who stands by the team at all times.”</blockquote></figure><figure><blockquote>“…he played a key role in conceptualizing and leading the development of a discovery and analysis tool which is considered as a great boon in reduction of manual activities…”</blockquote></figure><figure><blockquote>“Manjunatha worked well in a large team and was a key player in ensuring the offshore team understood the requirements (both of the system and the development process) of the onshore team.”</blockquote></figure></div><p class="src">From recommendations on <a href="https://www.linkedin.com/in/manjunathagummaraju/">LinkedIn</a>, from earlier in his career.</p></div></div>
+<div class="hold peers"><h2>What peers and mentees say</h2><div class="quotes"><figure><blockquote>“He brings immense experience in machine learning and predictive modelling and business acumen to deliver actionable insights.”</blockquote><figcaption><b>Tom Ives, Ph.D.</b><span>AI Applications Architect &amp; Data Scientist</span></figcaption></figure><figure><blockquote>“I was impressed with his patience, detailed nature apart from the tremendous knowledge on the subject. His student-friendly teaching skills made difficult concepts appear easy.”</blockquote><figcaption><b>Prashanth Navalagund</b><span>Global Supply Chain Leader</span></figcaption></figure><figure><blockquote>“His mentoring during the course duration helped me understand the conceptual and practical application of data science.”</blockquote><figcaption><b>Kumaraguru Raju</b><span>VP, Senior Delivery Lead</span></figcaption></figure></div>
+<h3>Find him elsewhere</h3><p class="links"><a href="https://www.linkedin.com/in/manjunathagummaraju/">Manjunatha on LinkedIn</a><a href="https://www.linkedin.com/company/applyingintelligence/">Applying Intelligence on LinkedIn</a><a href="https://www.youtube.com/@datasciencegalaxy">Data Science Galaxy, his teaching channel on YouTube</a></p></div>
+<div class="next"><div class="in"><h2>Which decision is on your desk?</h2><p>Bring it. We will begin with the person who receives it.</p><div class="row"><a class="go" href="mailto:contact@applyingintelligence.ai">Begin a Conversation</a><a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a></div></div></div>
+</section>
+</main>
+<template id="base"><footer><div class="hold"><div class="fb"><a class="brand" href="#start"><img alt="" width="84" height="84"><span>Applying Intelligence<small>Make Intelligence Matter.</small></span></a><ul><li><a href="#judgement">Judgement</a></li><li><a href="#consequence">Consequence</a></li><li><a href="#principles">Principles</a></li><li><a href="#ground-truth">Ground Truth</a></li><li><a href="#counsel">Counsel</a></li><li><a href="#founder">Founder</a></li><li><a href="#begin">Begin a Conversation</a></li></ul></div><div class="fc"><p><span>© 2027 Manjunatha Gummaraju. All rights reserved.</span><a href="#privacy">Privacy</a><a href="#terms">Terms</a></p><p><a href="mailto:contact@applyingintelligence.ai">contact@applyingintelligence.ai</a><a href="https://www.linkedin.com/company/applyingintelligence/">LinkedIn</a></p></div></div></footer></template>
+<div id="foot"><span id="clock">06:10</span><button id="skip">Skip the film</button></div>
+<script type="module" src="app.js"></script>
+</body></html>
